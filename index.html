@@ -6225,5 +6225,941 @@
     bottom: 72px !important;
   }
 </style>
+<script>
+  (function () {
+    // 1. API Key uthayein (localStorage se ya fallback se)
+    function getApiKey() {
+      const keys = ["yt_api_key", "youtube_api_key", "YT_API_KEY", "apnexa_api_key"];
+      for (const k of keys) {
+        const val = localStorage.getItem(k);
+        if (val && val.startsWith("AIza")) return val;
+      }
+      return "AIzaSyBrIkZGklCamMNw_bgYiKhGknnm1HuMNtQ"; // Aapki key
+    }
+
+    // 2. Number formatting (e.g. 1.2M, 450K)
+    function formatCount(num) {
+      const n = parseInt(num, 10);
+      if (isNaN(n)) return "";
+      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    // 3. Current iframe src se YouTube Video ID nikaalein
+    function extractVideoId(src) {
+      if (!src) return null;
+      const m = src.match(/embed\/([a-zA-Z0-9_-]{11})/) || src.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    // 4. Right side related videos panel + layout create karein
+    function ensureRelatedPanel() {
+      const modal = document.getElementById("playerModal");
+      if (!modal) return null;
+
+      let panel = document.getElementById("apnexaRelatedPanel");
+      if (panel) return panel;
+
+      // Modal ko desktop par 2-column YouTube layout dein
+      const style = document.createElement("style");
+      style.textContent = `
+        @media (min-width: 960px) {
+          #playerModal.open,
+          #playerModal.active,
+          #playerModal[style*="display: block"],
+          #playerModal[style*="display: flex"] {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: flex-start !important;
+            gap: 20px !important;
+            padding: 76px 24px 24px 24px !important;
+            box-sizing: border-box !important;
+            overflow-y: auto !important;
+          }
+          #playerModal > :first-child {
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+          }
+          #apnexaRelatedPanel {
+            width: 380px !important;
+            flex: 0 0 380px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+          }
+        }
+        @media (max-width: 959px) {
+          #apnexaRelatedPanel {
+            width: 100% !important;
+            margin-top: 16px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+          }
+        }
+        #apnexaRelatedPanel .rel-card {
+          display: flex;
+          gap: 10px;
+          cursor: pointer;
+          border-radius: 10px;
+          padding: 4px;
+          transition: background 0.15s ease;
+        }
+        #apnexaRelatedPanel .rel-card:hover {
+          background: rgba(255, 255, 255, 0.08);
+        }
+        #apnexaRelatedPanel .rel-thumb {
+          width: 168px;
+          height: 94px;
+          flex-shrink: 0;
+          border-radius: 8px;
+          overflow: hidden;
+          background: #1a1a1a;
+        }
+        #apnexaRelatedPanel .rel-thumb img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        #apnexaRelatedPanel .rel-info {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+        }
+        #apnexaRelatedPanel .rel-title {
+          font-size: 14px;
+          font-weight: 600;
+          color: #f1f1f1;
+          line-height: 1.3;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        #apnexaRelatedPanel .rel-channel {
+          font-size: 12px;
+          color: #aaa;
+          margin-top: 4px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      `;
+      document.head.appendChild(style);
+
+      panel = document.createElement("aside");
+      panel.id = "apnexaRelatedPanel";
+      modal.appendChild(panel);
+      return panel;
+    }
+
+    // 5. Original Title, Channel, Views aur Description update karein
+    async function loadVideoDetailsAndRelated(vidId) {
+      if (!vidId || vidId === window.__apnexaLastLoadedVid) return;
+      window.__apnexaLastLoadedVid = vidId;
+
+      const apiKey = getApiKey();
+      const modal = document.getElementById("playerModal");
+      const panel = ensureRelatedPanel();
+      if (!modal || !panel) return;
+
+      panel.innerHTML = `<div style="color:#aaa;font-size:14px;padding:8px;">Loading related videos...</div>`;
+
+      try {
+        // Step A: Original video ki details (title, channel, description, views, likes) fetch karein
+        const detailUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(vidId)}&key=${encodeURIComponent(apiKey)}`;
+        const detailRes = await fetch(detailUrl);
+        const detailData = await detailRes.json();
+        const item = detailData.items && detailData.items[0];
+        if (!item) return;
+
+        const { title, channelTitle, description } = item.snippet;
+        const { viewCount, likeCount } = item.statistics || {};
+        const initials = (channelTitle || "YT").slice(0, 2).toUpperCase();
+
+        // Dummy "Video Title" / "MyTube Creator" ko original data se replace karein
+        const allEls = modal.querySelectorAll("h1, h2, h3, p, div, span");
+        allEls.forEach(el => {
+          if (el.children.length > 0) return;
+          const t = (el.textContent || "").trim();
+          if (t === "Video Title") el.textContent = title;
+          if (t === "MyTube Creator") el.textContent = channelTitle;
+          if (t === "MC") el.textContent = initials;
+          if (t.includes("1.2M views")) {
+            el.textContent = viewCount ? `${formatCount(viewCount)} views` : el.textContent;
+          }
+          if (t === "Watch this video on YouTube." || t === "Watch this video on YouTube") {
+            el.textContent = description ? description.slice(0, 260) + (description.length > 260 ? "..." : "") : "";
+            el.style.whiteSpace = "pre-line";
+          }
+          if (t === "1.2K" && likeCount) {
+            el.textContent = formatCount(likeCount);
+          }
+        });
+
+        // Agar "Open on YouTube" link ho toh usko bhi update karein
+        modal.querySelectorAll('a[href*="youtube.com"]').forEach(a => {
+          a.href = `https://www.youtube.com/watch?v=${vidId}`;
+        });
+
+        // Step B: Title ke keywords se related videos (Up Next) fetch karein
+        const searchQuery = title.split(/[\|\-–—]/)[0].trim() || channelTitle;
+        const relUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(apiKey)}`;
+        const relRes = await fetch(relUrl);
+        const relData = await relRes.json();
+
+        const items = (relData.items || []).filter(v => v.id && v.id.videoId && v.id.videoId !== vidId);
+        if (items.length === 0) {
+          panel.innerHTML = `<div style="color:#aaa;font-size:13px;">No related videos found.</div>`;
+          return;
+        }
+
+        panel.innerHTML = `
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">Related videos</div>
+          ${items.map(v => {
+            const id = v.id.videoId;
+            const vTitle = v.snippet.title.replace(/"/g, "&quot;");
+            const vChannel = v.snippet.channelTitle;
+            const thumb = (v.snippet.thumbnails.medium || v.snippet.thumbnails.high || v.snippet.thumbnails.default).url;
+            return `
+              <div class="rel-card" data-vid="${id}">
+                <div class="rel-thumb"><img src="${thumb}" alt="${vTitle}"></div>
+                <div class="rel-info">
+                  <div class="rel-title">${vTitle}</div>
+                  <div class="rel-channel">${vChannel}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+
+        // Related video par click karne se wahi video player mein play ho
+        panel.querySelectorAll(".rel-card[data-vid]").forEach(card => {
+          card.addEventListener("click", () => {
+            const nextId = card.dataset.vid;
+            const iframe = modal.querySelector("iframe");
+            if (iframe) {
+              iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+              iframe.src = `https://www.youtube.com/embed/${nextId}?autoplay=1&rel=0`;
+            }
+            window.__apnexaLastLoadedVid = null;
+            loadVideoDetailsAndRelated(nextId);
+            modal.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      } catch (err) {
+        panel.innerHTML = `<div style="color:#ff6b6b;font-size:13px;">Related videos load karne mein error aaya.</div>`;
+      }
+    }
+
+    // 6. Jab bhi iframe ka video change ho, automatically details & related videos load karein
+    function checkCurrentIframe() {
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      const iframe = modal.querySelector("iframe");
+      if (!iframe) return;
+      const vidId = extractVideoId(iframe.src);
+      if (vidId && vidId !== window.__apnexaLastLoadedVid) {
+        loadVideoDetailsAndRelated(vidId);
+      }
+    }
+
+    setInterval(checkCurrentIframe, 800);
+    window.addEventListener("load", () => setTimeout(checkCurrentIframe, 500));
+  })();
+</script>
+<script>
+  (function () {
+    // 1. Apni API key yahan hamesha ke liye set kar dein
+    const PERMANENT_KEY = "AIzaSyBrIkZGklCamMNw_bgYiKhGknnm1HuMNtQ";
+
+    // Sabhi possible storage keys mein force-save karein (taaki dubara kabhi na maange)
+    const keyNames = [
+      "yt_api_key",
+      "youtube_api_key",
+      "YT_API_KEY",
+      "apnexa_api_key",
+      "apiKey",
+      "api_key",
+      "youtubeApiKey"
+    ];
+
+    try {
+      keyNames.forEach(k => {
+        localStorage.setItem(k, PERMANENT_KEY);
+        sessionStorage.setItem(k, PERMANENT_KEY);
+      });
+    } catch (e) {}
+
+    // 2. Global variable mein bhi set kar dein
+    window.YT_API_KEY = PERMANENT_KEY;
+    window.YOUTUBE_API_KEY = PERMANENT_KEY;
+    window.DEFAULT_YT_API_KEY = PERMANENT_KEY;
+
+    // 3. Agar koi "+ Add YouTube API Key" wala box/button screen par aaye, use turant hide karein
+    function hideApiKeyPrompt() {
+      document.querySelectorAll("button, a, div").forEach(el => {
+        if (el.children.length === 0 && (el.textContent || "").trim() === "+ Add YouTube API Key") {
+          const box = el.closest("div[style*='text-align'], .empty-state, .api-prompt, section") || el.parentElement;
+          if (box) box.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+
+    const obs = new MutationObserver(hideApiKeyPrompt);
+    obs.observe(document.body, { childList: true, subtree: true });
+    hideApiKeyPrompt();
+  })();
+</script>
+<script>
+  (function () {
+    // Apni YouTube Data API v3 Key yahan rakhein
+    const API_KEY = "AIzaSyBrIkZGklCamMNw_bgYiKhGknnm1HuMNtQ";
+
+    // Sabhi storage keys mein save rakhein
+    ["yt_api_key", "youtube_api_key", "YT_API_KEY", "apnexa_api_key", "apiKey", "api_key"].forEach(k => {
+      try { localStorage.setItem(k, API_KEY); } catch (e) {}
+    });
+
+    // Video grid container dhoondhne ka reliable tarika
+    function getGrid() {
+      const selectors = [
+        "#videoGrid", ".video-grid", ".videos-grid",
+        "#videos", ".videos", "main .grid", ".content .grid"
+      ];
+      for (const s of selectors) {
+        const el = document.querySelector(s);
+        if (el) return el;
+      }
+      const card = document.querySelector(".video-card, .card, article");
+      return card ? card.parentElement : document.querySelector("main") || document.body;
+    }
+
+    // Live YouTube search function
+    async function searchYouTube(query) {
+      const q = (query || "").trim();
+      if (!q) return;
+
+      const grid = getGrid();
+      if (!grid) return;
+
+      // Modal open ho toh band karke Home grid dikhayein
+      const modal = document.getElementById("playerModal");
+      if (modal) {
+        modal.classList.remove("open", "active", "show");
+        modal.style.display = "none";
+      }
+
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 16px;color:#aaa;font-size:15px;">Searching YouTube for "<b style="color:#fff;">${q}</b>"...</div>`;
+
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=20&q=${encodeURIComponent(q)}&key=${encodeURIComponent(API_KEY)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        // Agar API se error aaye toh clear wajah dikhayein
+        if (data.error) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:#ff6b6b;">
+              <div style="font-size:16px;font-weight:700;margin-bottom:8px;">YouTube API Error (${data.error.code})</div>
+              <div style="font-size:13px;color:#ccc;max-width:520px;margin:0 auto;">${data.error.message}</div>
+            </div>`;
+          return;
+        }
+
+        const items = data.items || [];
+        if (items.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 16px;color:#aaa;">"${q}" ke liye koi video nahi mila.</div>`;
+          return;
+        }
+
+        grid.innerHTML = items.map(item => {
+          const vidId = item.id.videoId;
+          const title = (item.snippet.title || "").replace(/"/g, "&quot;");
+          const channel = item.snippet.channelTitle || "YouTube";
+          const thumb = (item.snippet.thumbnails.high || item.snippet.thumbnails.medium || item.snippet.thumbnails.default).url;
+          const initials = channel.slice(0, 2).toUpperCase();
+
+          return `
+            <div class="video-card" data-vid="${vidId}" style="cursor:pointer;">
+              <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#111;">
+                <img src="${thumb}" alt="${title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+              </div>
+              <div style="display:flex;gap:10px;padding:10px 4px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;">
+                  ${initials}
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-size:14px;font-weight:600;color:#f1f1f1;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
+                  <div style="font-size:12px;color:#aaa;margin-top:4px;">${channel}</div>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        // Click par video player modal kholein
+        grid.querySelectorAll(".video-card[data-vid]").forEach(card => {
+          card.addEventListener("click", () => {
+            const vidId = card.dataset.vid;
+            const modalEl = document.getElementById("playerModal");
+            const iframe = modalEl ? modalEl.querySelector("iframe") : null;
+            if (iframe && modalEl) {
+              iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+              iframe.src = `https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0`;
+              modalEl.classList.add("open", "active");
+              modalEl.style.display = "block";
+            } else {
+              window.open(`https://www.youtube.com/watch?v=${vidId}`, "_blank");
+            }
+          });
+        });
+
+      } catch (err) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 16px;color:#ff6b6b;">Network error: internet connection check karein.</div>`;
+      }
+    }
+
+    // Search input par Enter key
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const input = e.target.closest('input[type="search"], input[placeholder*="Search" i], #searchInput');
+      if (input && input.value.trim()) {
+        e.preventDefault();
+        e.stopPropagation();
+        searchYouTube(input.value.trim());
+      }
+    }, true);
+
+    // Search button par Click
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest('#searchBtn, .search-btn, button[aria-label*="Search" i]');
+      if (!btn) return;
+      const input = document.querySelector('input[type="search"], input[placeholder*="Search" i], #searchInput');
+      if (input && input.value.trim()) {
+        e.preventDefault();
+        e.stopPropagation();
+        searchYouTube(input.value.trim());
+      }
+    }, true);
+  })();
+</script>
+<style>
+  /* 1. Purani duplicate "Up next" sidebar ko hide karein */
+  #playerModal .up-next,
+  #playerModal .related,
+  #playerModal .related-videos,
+  #playerModal .sidebar,
+  #playerModal .watch-next,
+  #playerModal .recommendations,
+  #playerModal aside:not(#apnexaRelatedPanel) {
+    display: none !important;
+  }
+
+  /* 2. Right side mein sirf API wala ek hi "Related videos" column rakhein */
+  @media (min-width: 960px) {
+    #apnexaRelatedPanel {
+      width: 380px !important;
+      flex: 0 0 380px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    // Fallback: agar purani "Up next" list kisi alag class name se bani ho, toh text se dhoondh kar hide karein
+    function hideDuplicateUpNext() {
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      modal.querySelectorAll("h2, h3, h4, div").forEach(el => {
+        if (el.children.length === 0 && (el.textContent || "").trim().toLowerCase() === "up next") {
+          const box = el.closest("aside, section, div");
+          if (box && box.id !== "apnexaRelatedPanel" && !box.contains(document.querySelector("#playerModal iframe"))) {
+            box.style.setProperty("display", "none", "important");
+          }
+        }
+      });
+    }
+
+    const obs = new MutationObserver(hideDuplicateUpNext);
+    obs.observe(document.body, { childList: true, subtree: true });
+    hideDuplicateUpNext();
+  })();
+</script>
+<style>
+  /* 1. Modal ko exact YouTube watch page jaisa 2-column layout dein */
+  @media (min-width: 960px) {
+    #playerModal.open,
+    #playerModal.active,
+    #playerModal[style*="display: block"],
+    #playerModal[style*="display: flex"] {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: 24px !important;
+      padding: 76px 24px 32px 24px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Main video player left side poora space le */
+    #playerModal > :first-child {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* Right side mein sirf API wala ek hi "Related videos" column */
+    #apnexaRelatedPanel {
+      width: 402px !important;
+      flex: 0 0 402px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+  }
+
+  /* 2. YouTube jaisa clean HD thumbnail & card quality */
+  #apnexaRelatedPanel .rel-card {
+    display: flex !important;
+    gap: 10px !important;
+    padding: 4px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease !important;
+  }
+
+  #apnexaRelatedPanel .rel-card:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  #apnexaRelatedPanel .rel-thumb {
+    width: 168px !important;
+    height: 94px !important;
+    flex-shrink: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #181818 !important;
+  }
+
+  #apnexaRelatedPanel .rel-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    image-rendering: -webkit-optimize-contrast !important;
+  }
+
+  #apnexaRelatedPanel .rel-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #f1f1f1 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  #apnexaRelatedPanel .rel-channel {
+    font-size: 12px !important;
+    color: #aaaaaa !important;
+    margin-top: 4px !important;
+  }
+</style>
+
+<script>
+  (function () {
+    // 1. Beech wali purani duplicate list ko pakka hide karein (sirf #apnexaRelatedPanel bachega)
+    function removeMiddleDuplicateList() {
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      const relatedPanel = document.getElementById("apnexaRelatedPanel");
+      const iframe = modal.querySelector("iframe");
+
+      Array.from(modal.children).forEach(child => {
+        if (child === relatedPanel) return;
+        if (iframe && child.contains(iframe)) return;
+        if (child.tagName === "STYLE" || child.tagName === "SCRIPT") return;
+        // Agar yeh player wala main container nahi hai aur relatedPanel bhi nahi hai, toh hide kar dein
+        child.style.setProperty("display", "none", "important");
+      });
+
+      // Agar player container ke andar hi koi extra sidebar/list ho toh usko bhi hide karein
+      const mainContainer = iframe ? iframe.closest("#playerModal > *") : null;
+      if (mainContainer) {
+        mainContainer.querySelectorAll("aside, .up-next, .related, .related-videos, .recommendations, .watch-next").forEach(el => {
+          if (el.id !== "apnexaRelatedPanel" && !el.contains(iframe)) {
+            el.style.setProperty("display", "none", "important");
+          }
+        });
+      }
+    }
+
+    // 2. YouTube video embed ko high quality / clean player params ke saath load karein
+    function upgradeThumbnailsAndQuality() {
+      // Related videos ke thumbnails ko mqdefault se high-res hqdefault par upgrade karein
+      document.querySelectorAll('#apnexaRelatedPanel img[src*="ytimg.com"]').forEach(img => {
+        if (img.src.includes("default.jpg") || img.src.includes("mqdefault.jpg")) {
+          img.src = img.src.replace(/(mqdefault|default)\.jpg/, "hqdefault.jpg");
+        }
+      });
+
+      // Player iframe par clean YouTube HD params ensure karein
+      const iframe = document.querySelector("#playerModal iframe");
+      if (iframe && iframe.src && iframe.src.includes("youtube.com/embed/") && !iframe.src.includes("modestbranding=1")) {
+        const sep = iframe.src.includes("?") ? "&" : "?";
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.src = iframe.src + sep + "rel=0&modestbranding=1&vq=hd1080";
+      }
+    }
+
+    function runCleanup() {
+      removeMiddleDuplicateList();
+      upgradeThumbnailsAndQuality();
+    }
+
+    const obs = new MutationObserver(runCleanup);
+    obs.observe(document.body, { childList: true, subtree: true });
+    runCleanup();
+  })();
+</script>
+<script>
+  (function () {
+    // 1. Permanent API Key (aapki YouTube Data API v3 key)
+    const API_KEY = "AIzaSyBrIkZGklCamMNw_bgYiKhGknnm1HuMNtQ";
+    ["yt_api_key", "youtube_api_key", "YT_API_KEY", "apnexa_api_key"].forEach(k => {
+      try { localStorage.setItem(k, API_KEY); } catch (e) {}
+    });
+
+    // 2. Local Storage helpers (History, Watch Later, Playlists, Subscriptions)
+    function loadList(name) {
+      try { return JSON.parse(localStorage.getItem("apnexa_" + name) || "[]"); } catch (e) { return []; }
+    }
+    function saveList(name, arr) {
+      try { localStorage.setItem("apnexa_" + name, JSON.stringify(arr.slice(0, 50))); } catch (e) {}
+    }
+    function addUnique(name, item) {
+      const list = loadList(name).filter(v => v.id !== item.id);
+      list.unshift(item);
+      saveList(name, list);
+    }
+
+    // 3. Video grid container dhoondhein
+    function getGrid() {
+      const selectors = ["#videoGrid", ".video-grid", ".videos-grid", "#videos", ".videos", "main .grid"];
+      for (const s of selectors) {
+        const el = document.querySelector(s);
+        if (el) return el;
+      }
+      const card = document.querySelector(".video-card, .card, article");
+      return card ? card.parentElement : document.querySelector("main") || document.body;
+    }
+
+    // 4. Player modal close helper
+    function closePlayer() {
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      modal.classList.remove("open", "active", "show");
+      modal.style.display = "none";
+      const iframe = modal.querySelector("iframe");
+      if (iframe) iframe.src = "";
+    }
+
+    // 5. Cards render karne ka common function
+    function renderVideos(items, headingText) {
+      const grid = getGrid();
+      if (!grid) return;
+      closePlayer();
+
+      if (!items || items.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 16px;color:#aaa;font-size:15px;">${headingText || "Yahan abhi koi video nahi hai."}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(v => {
+        const title = (v.title || "Video").replace(/"/g, "&quot;");
+        const channel = v.channel || "YouTube";
+        const thumb = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        const initials = channel.slice(0, 2).toUpperCase();
+        return `
+          <div class="video-card" data-vid="${v.id}" data-title="${title}" data-channel="${channel}" data-thumb="${thumb}" style="cursor:pointer;">
+            <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#111;">
+              <img src="${thumb}" alt="${title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+            <div style="display:flex;gap:10px;padding:10px 4px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;">
+                ${initials}
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:14px;font-weight:600;color:#f1f1f1;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
+                <div style="font-size:12px;color:#aaa;margin-top:4px;">${channel}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      grid.querySelectorAll(".video-card[data-vid]").forEach(card => {
+        card.addEventListener("click", () => {
+          const vid = {
+            id: card.dataset.vid,
+            title: card.dataset.title,
+            channel: card.dataset.channel,
+            thumb: card.dataset.thumb
+          };
+          addUnique("history", vid);
+          const modal = document.getElementById("playerModal");
+          const iframe = modal ? modal.querySelector("iframe") : null;
+          if (iframe && modal) {
+            iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            iframe.src = `https://www.youtube.com/embed/${vid.id}?autoplay=1&rel=0&modestbranding=1`;
+            modal.classList.add("open", "active");
+            modal.style.display = "flex";
+          } else {
+            window.open(`https://www.youtube.com/watch?v=${vid.id}`, "_blank");
+          }
+        });
+      });
+    }
+
+    // 6. Live YouTube API search
+    async function fetchYouTube(query, isShorts = false) {
+      const q = (query || "trending india").trim();
+      const grid = getGrid();
+      if (grid) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 16px;color:#aaa;">Loading live YouTube videos for "<b style="color:#fff;">${q}</b>"...</div>`;
+      }
+      try {
+        const extra = isShorts ? "&videoDuration=short" : "";
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=20${extra}&q=${encodeURIComponent(q)}&key=${encodeURIComponent(API_KEY)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.error) {
+          renderVideos([], `YouTube API Error (${data.error.code}): ${data.error.message}`);
+          return;
+        }
+        const items = (data.items || []).map(it => ({
+          id: it.id.videoId,
+          title: it.snippet.title,
+          channel: it.snippet.channelTitle,
+          thumb: (it.snippet.thumbnails.high || it.snippet.thumbnails.medium || it.snippet.thumbnails.default).url
+        }));
+        renderVideos(items, `"${q}" ke liye koi video nahi mila.`);
+      } catch (e) {
+        renderVideos([], "Internet connection check karein aur dubara try karein.");
+      }
+    }
+
+    // 7. Category & Sidebar label mapping
+    const queryMap = {
+      "Home": "trending videos india",
+      "All": "trending videos india",
+      "Shorts": "#shorts trending india",
+      "Music": "latest hindi music videos",
+      "Mixes": "bollywood songs mix",
+      "Live": "live news india",
+      "Gaming": "gaming videos hindi",
+      "Podcasts": "hindi podcasts",
+      "Web Design": "web design tutorial",
+      "AI": "artificial intelligence tools",
+      "Tech": "latest tech news hindi",
+      "Coding": "coding tutorial beginners",
+      "Nature 4K": "nature 4k ultra hd",
+      "Travel": "travel vlog india",
+      "News": "india news today live"
+    };
+
+    // 8. Chhota clean popup helper (+Create / Notifications / Profile)
+    function showPopup(title, htmlContent) {
+      let pop = document.getElementById("apnexaQuickPopup");
+      if (!pop) {
+        pop = document.createElement("div");
+        pop.id = "apnexaQuickPopup";
+        pop.style.cssText = "position:fixed;top:64px;right:18px;z-index:99999;background:#212121;border:1px solid #333;border-radius:14px;padding:16px;width:300px;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,0.6);font-family:inherit;";
+        document.body.appendChild(pop);
+      }
+      pop.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:15px;">${title}</strong>
+          <button id="apxClosePop" style="background:none;border:none;color:#aaa;font-size:18px;cursor:pointer;">×</button>
+        </div>
+        <div style="font-size:13px;color:#ddd;line-height:1.5;">${htmlContent}</div>
+      `;
+      pop.querySelector("#apxClosePop").onclick = () => pop.remove();
+    }
+
+    // 9. Sabhi clicks handle karein (Sidebar, Categories, Search, Mic, Create, Bell, Profile)
+    document.addEventListener("click", (e) => {
+      // Search button
+      const searchBtn = e.target.closest('#searchBtn, .search-btn, button[aria-label*="Search" i]');
+      if (searchBtn) {
+        const input = document.querySelector('input[type="search"], input[placeholder*="Search" i], #searchInput');
+        if (input && input.value.trim()) {
+          e.preventDefault();
+          fetchYouTube(input.value.trim());
+        }
+        return;
+      }
+
+      // Voice Mic button
+      const micBtn = e.target.closest('button[aria-label*="Voice" i], button[aria-label*="Mic" i], .mic-btn, #micBtn');
+      if (micBtn) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showPopup("Voice Search", "Aapke browser mein voice search supported nahi hai. Chrome use karein.");
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "en-IN";
+        rec.onresult = (ev) => {
+          const spoken = ev.results[0][0].transcript;
+          const input = document.querySelector('input[type="search"], input[placeholder*="Search" i], #searchInput');
+          if (input) input.value = spoken;
+          fetchYouTube(spoken);
+        };
+        rec.start();
+        return;
+      }
+
+      const target = e.target.closest("button, a, li, div");
+      if (!target || target.children.length > 2) return;
+      const text = (target.innerText || "").trim();
+
+      // + Create
+      if (text === "+ Create" || text === "Create") {
+        showPopup("Create", `
+          <label style="display:block;background:#ff0000;color:#fff;text-align:center;padding:10px;border-radius:8px;cursor:pointer;font-weight:600;">
+            Play Local MP4 Video
+            <input type="file" accept="video/*" style="display:none;" onchange="
+              const f=this.files[0]; if(!f)return;
+              const u=URL.createObjectURL(f);
+              window.open(u,'_blank');
+            ">
+          </label>
+        `);
+        return;
+      }
+
+      // History / Playlists / Watch later / Subscriptions
+      if (text === "History") { renderVideos(loadList("history"), "Aapki Watch History abhi khali hai."); return; }
+      if (text === "Watch later") { renderVideos(loadList("watchlater"), "Watch later mein abhi koi video saved nahi hai."); return; }
+      if (text === "Playlists") { renderVideos(loadList("playlists"), "Playlists abhi khali hai. Kisi video ko Save karein."); return; }
+      if (text === "Subscriptions") { renderVideos(loadList("subscriptions"), "Abhi kisi channel ko Subscribe nahi kiya gaya hai."); return; }
+
+      // Category chips & Sidebar items
+      if (queryMap[text]) {
+        const input = document.querySelector('input[type="search"], input[placeholder*="Search" i], #searchInput');
+        if (input) input.value = (text === "Home" || text === "All") ? "" : queryMap[text];
+        fetchYouTube(queryMap[text], text === "Shorts");
+      }
+    });
+
+    // 10. Search bar mein Enter dabane par live search
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const input = e.target.closest('input[type="search"], input[placeholder*="Search" i], #searchInput');
+      if (input && input.value.trim()) {
+        e.preventDefault();
+        fetchYouTube(input.value.trim());
+      }
+    }, true);
+
+    // 11. Page open hote hi trending videos load karein
+    window.addEventListener("load", () => {
+      closePlayer();
+      fetchYouTube("trending videos india");
+    });
+  })();
+</script>
+<script>
+  (function () {
+    // 1. Koi bhi text English mein translate karne ka helper
+    async function translateToEnglish(text) {
+      const clean = (text || "").trim();
+      if (!clean || clean.length < 2) return text;
+      // Agar pehle se pure English/ASCII letters hain toh skip karein
+      if (/^[\x00-\x7F\s.,!?'"()\-:|/&0-9]+$/.test(clean)) return text;
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data[0]) {
+          return data[0].map(part => part[0]).join("");
+        }
+      } catch (e) {}
+      return text;
+    }
+
+    // 2. Apnexa ke sabhi video titles, related titles, aur descriptions ko translate karein
+    async function translatePageContent() {
+      const selectors = [
+        ".video-card div",
+        "#apnexaRelatedPanel .rel-title",
+        "#playerModal h1",
+        "#playerModal h2",
+        "#playerModal h3",
+        "#playerModal p",
+        ".video-title",
+        ".description"
+      ];
+
+      const nodes = document.querySelectorAll(selectors.join(", "));
+      for (const el of nodes) {
+        if (el.dataset.apxTranslated === "1") continue;
+        if (el.children.length > 0) continue;
+
+        const original = (el.textContent || "").trim();
+        if (!original || original.length < 2) continue;
+
+        // Skip numbers / short English words
+        if (/^[\x00-\x7F\s.,!?'"()\-:|/&0-9]+$/.test(original)) {
+          el.dataset.apxTranslated = "1";
+          continue;
+        }
+
+        el.dataset.apxTranslated = "1";
+        const english = await translateToEnglish(original);
+        if (english && english !== original) {
+          el.textContent = english;
+        }
+      }
+    }
+
+    // 3. YouTube Player UI messages ko bhi English mein force karein
+    function forceEnglishEmbeds() {
+      document.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(iframe => {
+        if (!iframe.src.includes("hl=en")) {
+          const sep = iframe.src.includes("?") ? "&" : "?";
+          iframe.src = iframe.src + sep + "hl=en&cc_lang_pref=en";
+        }
+      });
+    }
+
+    // 4. Page load aur naye videos load hone par automatically chalayein
+    let timer;
+    const obs = new MutationObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        translatePageContent();
+        forceEnglishEmbeds();
+      }, 400);
+    });
+
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        translatePageContent();
+        forceEnglishEmbeds();
+      }, 800);
+    });
+  })();
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c9294ff8-030c-47b4-8143-57c36f93e047" data-app-host="app.netlify.com" data-account-tier="free"></script>
