@@ -7446,5 +7446,27 @@
     });
   })();
 </script>
+  <script>
+  (function () {
+    function fixBrokenThumbnails() {
+      document.querySelectorAll('img[src*="ytimg.com"]').forEach(img => {
+        const m = img.src.match(/\/vi\/([a-zA-Z0-9_-]{11})\//);
+        if (!m) return;
+        const vidId = m[1];
+        if (/(hq|mq){2,}/.test(img.src) || img.src.includes("hqhq") || img.src.includes("hghg")) {
+          img.src = `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`;
+        }
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg`;
+        };
+      });
+    }
+
+    const obs = new MutationObserver(fixBrokenThumbnails);
+    obs.observe(document.body, { childList: true, subtree: true });
+    fixBrokenThumbnails();
+  })();
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c9294ff8-030c-47b4-8143-57c36f93e047" data-app-host="app.netlify.com" data-account-tier="free"></script>
