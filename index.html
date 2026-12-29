@@ -7161,5 +7161,207 @@
     });
   })();
 </script>
+  <link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+
+<style>
+  /* 1. YouTube jaisa exact 16:9 Video Player size */
+  #playerModal iframe,
+  .player-container iframe,
+  #videoPlayer iframe {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    max-height: 76vh !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: #000 !important;
+    display: block !important;
+  }
+
+  /* 2. Related videos ka clean YouTube layout */
+  @media (min-width: 960px) {
+    #apnexaRelatedPanel {
+      width: 402px !important;
+      flex: 0 0 402px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+  }
+
+  #apnexaRelatedPanel .rel-card {
+    display: flex !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    border-radius: 8px !important;
+    padding: 4px !important;
+    transition: background 0.15s ease !important;
+  }
+  #apnexaRelatedPanel .rel-card:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  #apnexaRelatedPanel .rel-thumb {
+    width: 168px !important;
+    height: 94px !important;
+    flex-shrink: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #1a1a1a !important;
+  }
+  #apnexaRelatedPanel .rel-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+</style>
+
+<script>
+  (function () {
+    const API_KEY = "AIzaSyBrIkZGklCamMNw_bgYiKhGknnm1HuMNtQ";
+    let lastVid = "";
+
+    // Video open karne ka fast function + Browser Back/Forward support
+    function playVideo(vidId, pushHistory = true) {
+      if (!vidId) return;
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      const iframe = modal.querySelector("iframe");
+      if (!iframe) return;
+
+      modal.classList.add("open", "active");
+      modal.style.display = "flex";
+
+      const targetSrc = `https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=en&enablejsapi=1`;
+      if (iframe.src !== targetSrc) {
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.src = targetSrc;
+      }
+
+      if (pushHistory && new URLSearchParams(window.location.search).get("v") !== vidId) {
+        history.pushState({ vid: vidId }, "", `?v=${vidId}`);
+      }
+
+      if (vidId !== lastVid) {
+        lastVid = vidId;
+        loadDetailsAndRelated(vidId);
+      }
+    }
+
+    // Browser Back / Forward arrows (← →) ko handle karein
+    window.addEventListener("popstate", () => {
+      const vid = new URLSearchParams(window.location.search).get("v");
+      if (vid) {
+        playVideo(vid, false);
+      } else {
+        const modal = document.getElementById("playerModal");
+        if (modal) {
+          modal.classList.remove("open", "active", "show");
+          modal.style.display = "none";
+          const iframe = modal.querySelector("iframe");
+          if (iframe) iframe.src = "";
+        }
+        lastVid = "";
+      }
+    });
+
+    // Asli Title, Channel, Views, Description + Related Videos (NO Shorts + Real Thumbnails)
+    async function loadDetailsAndRelated(vidId) {
+      let panel = document.getElementById("apnexaRelatedPanel");
+      const modal = document.getElementById("playerModal");
+      if (!modal) return;
+      if (!panel) {
+        panel = document.createElement("aside");
+        panel.id = "apnexaRelatedPanel";
+        modal.appendChild(panel);
+      }
+
+      panel.innerHTML = `<div style="color:#aaa;font-size:13px;padding:8px;">Loading related videos...</div>`;
+
+      try {
+        // 1. Original video details
+        const dRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${vidId}&key=${API_KEY}`);
+        const dData = await dRes.json();
+        const item = dData.items && dData.items[0];
+        const query = item ? (item.snippet.title.split(/[\|\-–—]/)[0].trim() || item.snippet.channelTitle) : "trending videos";
+
+        if (item) {
+          const { title, channelTitle, description } = item.snippet;
+          const initials = (channelTitle || "YT").slice(0, 2).toUpperCase();
+          modal.querySelectorAll("h1, h2, h3, p, div, span").forEach(el => {
+            if (el.children.length > 0) return;
+            const t = (el.textContent || "").trim();
+            if (t === "Video Title") el.textContent = title;
+            if (t === "MyTube Creator") el.textContent = channelTitle;
+            if (t === "MC") el.textContent = initials;
+            if (t === "Watch this video on YouTube." && description) {
+              el.textContent = description.slice(0, 280) + (description.length > 280 ? "..." : "");
+              el.style.whiteSpace = "pre-line";
+            }
+          });
+        }
+
+        // 2. Related videos (videoDuration=medium se Shorts skip honge)
+        const rUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=medium&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(query + " -shorts")}&key=${API_KEY}`;
+        const rRes = await fetch(rUrl);
+        const rData = await rRes.json();
+        const items = (rData.items || []).filter(v => v.id && v.id.videoId && v.id.videoId !== vidId);
+
+        panel.innerHTML = `<div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">Related videos</div>` +
+          items.map(v => {
+            const id = v.id.videoId;
+            const title = (v.snippet.title || "").replace(/"/g, "&quot;");
+            const ch = v.snippet.channelTitle || "";
+            // Direct working thumbnail + fallback
+            const thumb = (v.snippet.thumbnails && (v.snippet.thumbnails.medium || v.snippet.thumbnails.high || v.snippet.thumbnails.default))
+              ? (v.snippet.thumbnails.medium || v.snippet.thumbnails.high || v.snippet.thumbnails.default).url
+              : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+
+            return `
+              <div class="rel-card" data-vid="${id}">
+                <div class="rel-thumb">
+                  <img src="${thumb}" alt="${title}" loading="eager" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/mqdefault.jpg';">
+                </div>
+                <div class="rel-info">
+                  <div class="rel-title" style="font-size:14px;font-weight:600;color:#f1f1f1;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
+                  <div class="rel-channel" style="font-size:12px;color:#aaa;margin-top:4px;">${ch}</div>
+                </div>
+              </div>`;
+          }).join("");
+
+        panel.querySelectorAll(".rel-card[data-vid]").forEach(card => {
+          card.onclick = () => {
+            playVideo(card.dataset.vid, true);
+            modal.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+      } catch (e) {
+        panel.innerHTML = `<div style="color:#ff6b6b;font-size:13px;">Related videos load nahi ho paaye.</div>`;
+      }
+    }
+
+    // Agar page direct ?v=VIDEO_ID link se khule toh turant play karein
+    window.addEventListener("load", () => {
+      const startVid = new URLSearchParams(window.location.search).get("v");
+      if (startVid) playVideo(startVid, false);
+    });
+
+    // Purane click/iframe se video change detect karke sync karein
+    setInterval(() => {
+      const iframe = document.querySelector("#playerModal iframe");
+      if (!iframe || !iframe.src) return;
+      const m = iframe.src.match(/embed\/([a-zA-Z0-9_-]{11})/);
+      if (m && m[1] !== lastVid) {
+        lastVid = m[1];
+        if (new URLSearchParams(window.location.search).get("v") !== m[1]) {
+          history.pushState({ vid: m[1] }, "", `?v=${m[1]}`);
+        }
+        loadDetailsAndRelated(m[1]);
+      }
+    }, 600);
+  })();
+</script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c9294ff8-030c-47b4-8143-57c36f93e047" data-app-host="app.netlify.com" data-account-tier="free"></script>
