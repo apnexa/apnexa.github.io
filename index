@@ -1,0 +1,5496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethnic Wear Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #222222;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= DESKTOP FIXED TOP BAR + HEADER ================= */
+    .desktop-fixed-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 9000;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .top-bar {
+      background: #1a1a1a;
+      color: #ffffff;
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10.5%;
+      background: #ffffff;
+      gap: 28px;
+      width: 100%;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .search-box {
+      flex: 1;
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #e0e0e0;
+      border-radius: 26px;
+      padding: 3px 4px 3px 18px;
+      background: #fafafa;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      padding: 8px 0;
+    }
+    .search-box button {
+      background: #d81b60;
+      color: #ffffff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 25px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .search-box button:hover { background: #b81450; }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 11px;
+      color: #333333;
+      text-align: center;
+    }
+    .icon-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      user-select: none;
+    }
+    .icon-item .svg-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222222;
+      position: relative;
+    }
+    .icon-item .badge-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: #1a1a1a;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+    .flag-icon {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      display: inline-block;
+      box-shadow: 0 0 0 1px #dddddd;
+    }
+
+    .currency-menu {
+      display: none;
+      position: absolute;
+      top: 44px;
+      right: -10px;
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      z-index: 9500;
+      min-width: 110px;
+      overflow: hidden;
+    }
+    .currency-menu.open { display: block; }
+    .currency-option {
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+    }
+    .currency-option:hover { background: #f7f7f7; color: #d81b60; }
+
+    /* ================= DESKTOP SCROLLABLE NAVIGATION BAR ================= */
+    .nav-bar {
+      position: relative;
+      z-index: 100;
+      border-top: 1px solid #f0f0f0;
+      border-bottom: 1px solid #eaeaea;
+      background: #ffffff;
+      width: 100%;
+    }
+    .nav-list {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      list-style: none;
+      padding: 11px 10.5%;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .nav-list li a {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: #222222;
+      text-transform: uppercase;
+    }
+    .nav-list li a:hover,
+    .nav-list li a.nav-wedding-active { color: #d62872; }
+
+    /* Mega Menu Dropdown */
+    .mega-menu {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 140px;
+      background: #ffffff;
+      border-top: 1px solid #f0e8ea;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      padding: 26px 10.5% 32px;
+      z-index: 9500;
+      display: none;
+    }
+    .mega-menu.open {
+      display: block;
+      animation: megaFadeIn 0.18s ease;
+    }
+    @keyframes megaFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+      max-width: 980px;
+    }
+    .mega-col h5 {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #222222;
+      margin: 0 0 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .mega-col ul { list-style: none; }
+    .mega-col ul li { margin-bottom: 9px; }
+    .mega-col ul li a { font-size: 11.5px; color: #444444; cursor: pointer; }
+    .mega-col ul li a:hover { color: #d62872; }
+
+    /* Offset page body below the fixed desktop top bar + main header */
+    body {
+      padding-top: var(--desktop-fixed-h, 102px);
+    }
+
+    /* ================= MOBILE ONLY HEADER & CATEGORY STRIP ================= */
+    .mob-header,
+    .mob-cat-strip {
+      display: none;
+    }
+
+    /* ================= HERO BANNER SLIDER ================= */
+    .hero-wrapper {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 12px auto 18px;
+    }
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #efe6df;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background-size: cover;
+      background-position: 28% top;
+    }
+    .hero-slide.active { opacity: 1; z-index: 2; }
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 40%, rgba(255, 248, 243, 0.9) 72%, rgba(255, 248, 243, 0.98) 100%);
+    }
+    .hero-slide.real-banner-slide {
+      background-size: cover;
+      background-position: 18% center;
+    }
+    .hero-slide.real-banner-slide::before,
+    .hero-slide.real-banner-slide .hero-content {
+      display: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 460px;
+      margin-right: 5%;
+      text-align: center;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 500;
+      color: #9e6b2d;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero-content p { font-size: 15px; color: #3d332a; }
+
+    .hero-pills {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .hero-pill {
+      background: #ffffff;
+      color: #222222;
+      border: none;
+      border-radius: 22px;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      transition: 0.2s;
+    }
+    .hero-pill:hover { background: #d81b60; color: #ffffff; }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #222222;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .hero-arrow.prev { left: 16px; }
+    .hero-arrow.next { right: 16px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 6px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .hero-dot.active { width: 20px; background: #d81b60; }
+
+    /* ================= 7-CARD STORY STRIP ================= */
+    .story-strip-wrapper {
+      width: 100%;
+      padding: 0 2.2%;
+      margin: 14px auto 18px;
+      position: relative;
+    }
+    .story-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .story-track::-webkit-scrollbar { display: none; }
+    .story-card {
+      flex: 0 0 calc((100% - 60px) / 7);
+      min-width: 185px;
+      height: 415px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: #f2f2f2;
+      cursor: pointer;
+    }
+    .story-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+    .story-card:hover img { transform: scale(1.04); }
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 40%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+    .story-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 10px;
+      right: 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      z-index: 2;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+    .story-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      font-size: 18px;
+      color: #333333;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-arrow.prev { left: 0.6%; }
+    .story-arrow.next { right: 0.6%; }
+
+    /* ================= 4-ICON FEATURE BAR ================= */
+    .feature-strip {
+      max-width: 780px;
+      margin: 26px auto 34px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: #222222;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+    .feature-item svg {
+      width: 40px;
+      height: 40px;
+      stroke: #2c2c2c;
+      fill: none;
+      stroke-width: 1.3;
+    }
+    .feature-item span {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ================= INDIAN WEDDING OUTFITS ================= */
+    .wedding-outfits-section {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 14px auto 40px;
+    }
+    .wedding-section-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 22px;
+    }
+    .wedding-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .wedding-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f3f0ec;
+      cursor: pointer;
+    }
+    .wedding-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s ease;
+    }
+    .wedding-card:hover img { transform: scale(1.04); }
+    .wedding-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 32%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.48));
+      pointer-events: none;
+    }
+    .wedding-card-label {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 2;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ================= SAREES UNDER 1500 + BENTO GRID ================= */
+    .bento-section {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 22px auto 46px;
+    }
+    .bento-headers {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .bento-headers h2 {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #333333;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .sarees-tall-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f4f1ee;
+      cursor: pointer;
+    }
+    .sarees-tall-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+    .bento-right-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+    .bento-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e9e0d5;
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+    }
+    .bento-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .bento-card:hover img { transform: scale(1.04); }
+    .bento-card-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    /* ================= SHAADI ESSENTIALS ================= */
+    .shaadi-essentials-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 26px auto 40px;
+    }
+    .shaadi-essentials-box {
+      background: #f9eef1;
+      border-radius: 6px;
+      padding: 28px 6.5% 32px;
+      text-align: center;
+    }
+    .shaadi-essentials-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 22px;
+    }
+    .shaadi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    .shaadi-card { cursor: pointer; text-align: center; }
+    .shaadi-card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #efe5e8;
+    }
+    .shaadi-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .shaadi-card:hover .shaadi-card-img img { transform: scale(1.04); }
+    .shaadi-card-label {
+      display: block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #333333;
+    }
+
+    /* ================= FESTIVE HIGHLIGHTS ================= */
+    .festive-highlights-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 18px auto 46px;
+      text-align: center;
+    }
+    .festive-highlights-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 18px;
+    }
+    .festive-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .festive-card {
+      background: #f9eef1;
+      border-radius: 6px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .festive-card:hover { background: #f4e2e7; transform: translateY(-2px); }
+    .festive-card span {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: #333333;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* ================= PRE WEDDING FESTIVITIES ================= */
+    .pre-wedding-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 18px auto 50px;
+      text-align: center;
+    }
+    .pre-wedding-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+    .pre-wedding-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .pw-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #c16b52;
+      cursor: pointer;
+    }
+    .pw-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+    .pw-card:hover img { transform: scale(1.04); }
+    .pw-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+    .pw-card-label {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      z-index: 2;
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================= THEMES ================= */
+    .themes-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 24px auto 46px;
+    }
+    .themes-box {
+      background: #f9eef1;
+      border-radius: 6px;
+      padding: 26px 26px 32px;
+      position: relative;
+    }
+    .themes-header {
+      text-align: center;
+      margin-bottom: 22px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333333;
+    }
+    .themes-header a {
+      color: #d62872;
+      font-size: 11px;
+      text-decoration: underline;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+    .themes-slider-outer { position: relative; }
+    .themes-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .themes-track::-webkit-scrollbar { display: none; }
+    .theme-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease;
+    }
+    .theme-card:hover { transform: translateY(-2px); }
+    .theme-card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f2ece9;
+    }
+    .theme-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .theme-card-caption {
+      padding: 12px 10px 14px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #333333;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-arrow {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e5d8dc;
+      color: #555555;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .theme-arrow.left { left: -12px; }
+    .theme-arrow.right { right: -12px; }
+
+    /* ================= SERVICE FEATURES ================= */
+    .service-features-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 10px auto 46px;
+    }
+    .service-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #f0e8ea;
+    }
+    .sf-item { display: flex; align-items: flex-start; gap: 14px; }
+    .sf-icon { width: 38px; height: 38px; flex-shrink: 0; color: #333333; }
+    .sf-text h4 {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #222222;
+    }
+    .sf-text p { font-size: 10.5px; line-height: 1.5; color: #666666; }
+
+    /* ================= SEO & FOOTER ================= */
+    .seo-wrap {
+      width: 100%;
+      padding: 0 10.5%;
+      margin: 10px auto 34px;
+      color: #555555;
+    }
+    .seo-wrap h3 { font-size: 13px; font-weight: 600; color: #222222; margin-bottom: 8px; }
+    .seo-wrap p { font-size: 11px; line-height: 1.65; color: #666666; }
+
+    .site-footer {
+      background: #fafafa;
+      border-top: 1px solid #ece5e7;
+      padding: 40px 10.5% 24px;
+      color: #444444;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) 1.4fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #e6dee0;
+    }
+    .footer-col h4 {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #222222;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { font-size: 11px; color: #666666; cursor: pointer; }
+    .footer-col ul li a:hover { color: #d62872; }
+    .newsletter p { font-size: 11px; line-height: 1.5; color: #666666; margin-bottom: 12px; }
+    .news-form { display: flex; gap: 6px; margin-bottom: 16px; }
+    .news-form input {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 11px;
+      border: 1px solid #d9cfd2;
+      border-radius: 4px;
+      outline: none;
+      background: #ffffff;
+    }
+    .news-form button {
+      background: #d62872;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0 14px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .social-row { display: flex; gap: 10px; align-items: center; }
+    .social-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #dcd3d6;
+      background: #ffffff;
+      color: #333333;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 20px;
+      font-size: 10.5px;
+      color: #777777;
+    }
+    .payments { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pay-pill {
+      background: #ffffff;
+      border: 1px solid #e0d8da;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #444444;
+    }
+
+    /* ================= MODAL, DRAWER, TOAST & WHATSAPP ================= */
+    .store-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+    .store-overlay.open { display: flex; }
+    .store-modal {
+      background: #ffffff;
+      width: 92%;
+      max-width: 380px;
+      border-radius: 10px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+    .store-modal h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 12px; }
+    .store-modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .btn-pink {
+      width: 100%;
+      background: #d81b60;
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: #555555;
+    }
+    .store-drawer {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 340px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 10001;
+      padding: 20px;
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.15);
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .store-drawer.open { right: 0; }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .store-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      z-index: 10002;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+    }
+    .store-toast.show { opacity: 1; }
+    .wa-float-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      z-index: 950;
+      cursor: pointer;
+    }
+
+    /* ================= TABLET RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .main-header, .nav-list, .hero-wrapper, .wedding-outfits-section,
+      .bento-section, .shaadi-essentials-wrap, .festive-highlights-wrap,
+      .pre-wedding-wrap, .themes-wrap, .service-features-wrap,
+      .seo-wrap, .site-footer { padding-left: 4%; padding-right: 4%; }
+      .wedding-grid { grid-template-columns: repeat(3, 1fr); }
+      .shaadi-grid { grid-template-columns: repeat(3, 1fr); }
+      .themes-track { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ================= MOBILE RESPONSIVE (<= 768px) ================= */
+    @media (max-width: 768px) {
+      /* Hide desktop fixed top bar & navigation bar */
+      .desktop-fixed-top,
+      .nav-bar,
+      .mega-menu {
+        display: none !important;
+      }
+
+      /* Offset body for exact 54px fixed mobile header */
+      body {
+        padding-top: 54px !important;
+      }
+
+      /* Edge-to-edge fixed single-row mobile header */
+      .mob-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 54px;
+        padding: 0 12px;
+        background: #ffffff;
+        border-bottom: 1px solid #f0e8ea;
+        z-index: 9999;
+      }
+      .mob-left, .mob-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 0 0 auto;
+      }
+      .mob-center {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mob-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: #111111;
+        letter-spacing: 0.4px;
+      }
+      .mob-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #4a2a2e;
+        cursor: pointer;
+        position: relative;
+      }
+      .mob-btn svg { width: 23px; height: 23px; stroke-width: 1.6; }
+      .mob-cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -7px;
+        background: #d62872;
+        color: #ffffff;
+        font-size: 9.5px;
+        font-weight: 600;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Scrollable horizontal category strip (NOT fixed) */
+      .mob-cat-strip {
+        display: flex !important;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 10px 14px 12px;
+        background: #ffffff;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mob-cat-strip::-webkit-scrollbar { display: none; }
+      .mob-cat-item {
+        flex: 0 0 84px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .mob-cat-item img {
+        width: 84px;
+        height: 88px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 6px;
+        display: block;
+      }
+      .mob-cat-item span {
+        display: block;
+        margin-top: 5px;
+        font-size: 9.5px;
+        font-weight: 500;
+        color: #222222;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Edge-to-edge hero banner on mobile */
+      .hero-wrapper { padding: 0; margin: 0 0 12px; }
+      .hero-slider { height: 340px; border-radius: 0; }
+      .hero-content { margin-right: 4%; max-width: 240px; }
+      .hero-content h1 { font-size: 24px; }
+      .hero-content p { font-size: 11.5px; }
+      .hero-pills { bottom: 22px; gap: 6px; }
+      .hero-pill { padding: 5px 10px; font-size: 9.5px; }
+
+      /* Other mobile adjustments */
+      .story-card { flex: 0 0 165px; height: 260px; }
+      .feature-strip { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+      .wedding-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-headers, .bento-grid { grid-template-columns: 1fr; }
+      .bento-right-grid { grid-template-columns: 1fr; }
+      .shaadi-grid { grid-template-columns: repeat(2, 1fr); }
+      .festive-grid { grid-template-columns: repeat(2, 1fr); }
+      .pre-wedding-grid { grid-template-columns: 1fr; }
+      .themes-track { grid-template-columns: repeat(2, 1fr); }
+      .theme-arrow { display: none; }
+      .service-features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= DESKTOP FIXED TOP BAR + HEADER ================= -->
+  <div class="desktop-fixed-top" id="desktopFixedTop">
+    <div class="top-bar">
+      Free shipping on orders &gt; INR 1499 &nbsp;|&nbsp; 25000+ Designs &nbsp;|&nbsp; Made to Measure
+    </div>
+
+    <header class="main-header">
+      <a href="#" class="logo">Ethnic Store</a>
+      <div class="search-box">
+        <input type="text" id="desktopSearchInput" placeholder="Search sarees, lehengas &amp; more" />
+        <button type="button" id="desktopSearchBtn">Search</button>
+      </div>
+      <div class="header-icons">
+        <div class="icon-item" id="currencyBtn">
+          <div class="svg-icon">
+            <span class="flag-icon">
+              <svg viewBox="0 0 24 16" width="20" height="14">
+                <rect width="24" height="5.33" fill="#FF9933"/>
+                <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+                <rect y="10.67" width="24" height="5.33" fill="#138808"/>
+                <circle cx="12" cy="8" r="1.8" fill="#000080"/>
+              </svg>
+            </span>
+          </div>
+          <span class="label" id="currencyLabel">INR</span>
+          <div class="currency-menu" id="currencyMenu">
+            <div class="currency-option" onclick="setCurrency('INR','₹')"><span>INR</span><span>₹</span></div>
+            <div class="currency-option" onclick="setCurrency('USD','$')"><span>USD</span><span>$</span></div>
+            <div class="currency-option" onclick="setCurrency('GBP','£')"><span>GBP</span><span>£</span></div>
+          </div>
+        </div>
+
+        <div class="icon-item" id="signInBtn">
+          <div class="svg-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <span class="label" id="userLabel">Sign In &#9662;</span>
+        </div>
+
+        <div class="icon-item" id="shortlistBtn">
+          <div class="svg-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 20.5s-7.5-4.6-9.5-9A5.2 5.2 0 0 1 12 6.8a5.2 5.2 0 0 1 9.5 4.7c-2 4.4-9.5 9-9.5 9z"/>
+            </svg>
+            <span class="badge-count" id="shortlistCount">0</span>
+          </div>
+          <span class="label">Shortlist</span>
+        </div>
+
+        <div class="icon-item" id="cartBtn">
+          <div class="svg-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 8h14l1 12H4L5 8z"/>
+              <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+            </svg>
+            <span class="badge-count" id="cartCount">0</span>
+          </div>
+          <span class="label">Cart</span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ================= DESKTOP SCROLLABLE NAVIGATION BAR ================= -->
+  <nav class="nav-bar" id="desktopNavBar">
+    <ul class="nav-list">
+      <li><a href="#" id="weddingNavLink">Wedding</a></li>
+      <li><a href="#" onclick="showToast('Opening Plus-Size')">Plus-Size</a></li>
+      <li><a href="#" onclick="showToast('Opening Signature Edit')">Signature</a></li>
+      <li><a href="#" onclick="showToast('Opening Lehenga')">Lehenga</a></li>
+      <li><a href="#" onclick="showToast('Opening Salwar Kameez')">Salwar Kameez</a></li>
+      <li><a href="#" onclick="showToast('Opening Saree')">Saree</a></li>
+      <li><a href="#" onclick="showToast('Opening Indowestern Sets')">Indowestern Sets</a></li>
+      <li><a href="#" onclick="showToast('Opening Jewellery')">Jewellery</a></li>
+      <li><a href="#" onclick="showToast('Opening Men')">Men</a></li>
+      <li><a href="#" onclick="showToast('Opening Kids')">Kids</a></li>
+      <li><a href="#" onclick="showToast('Opening Discover')">Discover</a></li>
+    </ul>
+  </nav>
+
+  <!-- Wedding Hover Mega Menu -->
+  <div class="mega-menu" id="weddingMegaMenu">
+    <div class="mega-grid">
+      <div class="mega-col">
+        <h5>Occasions</h5>
+        <ul>
+          <li><a onclick="showToast('Opening Bridal')">Bridal</a></li>
+          <li><a onclick="showToast('Opening Engagement')">Engagement</a></li>
+          <li><a onclick="showToast('Opening Haldi')">Haldi</a></li>
+          <li><a onclick="showToast('Opening Mehendi')">Mehendi</a></li>
+          <li><a onclick="showToast('Opening Sangeet')">Sangeet</a></li>
+          <li><a onclick="showToast('Opening Cocktail')">Cocktail</a></li>
+          <li><a onclick="showToast('Opening Wedding Reception')">Wedding Reception</a></li>
+        </ul>
+      </div>
+      <div class="mega-col">
+        <h5>For the Bride</h5>
+        <ul>
+          <li><a onclick="showToast('Opening Bridal Lehengas')">Lehengas</a></li>
+          <li><a onclick="showToast('Opening Bridal Sarees')">Sarees</a></li>
+          <li><a onclick="showToast('Opening Bridal Salwar Suits')">Salwar Suits</a></li>
+          <li><a onclick="showToast('Opening Dresses & Gowns')">Dresses &amp; Gowns</a></li>
+          <li><a onclick="showToast('Opening Indowestern Outfits')">Indowestern Outfits</a></li>
+          <li><a onclick="showToast('Opening Bridal Jewellery')">Jewellery</a></li>
+        </ul>
+      </div>
+      <div class="mega-col">
+        <h5>For the Groom</h5>
+        <ul>
+          <li><a onclick="showToast('Opening Sherwanis')">Sherwanis</a></li>
+          <li><a onclick="showToast('Opening Kurta Pyjama')">Kurta Pyjama</a></li>
+          <li><a onclick="showToast('Opening Jackets')">Jackets</a></li>
+          <li><a onclick="showToast('Opening Suits')">Suits</a></li>
+          <li><a onclick="showToast('Opening Footwears')">Footwears</a></li>
+        </ul>
+      </div>
+      <div class="mega-col">
+        <h5>Trending</h5>
+        <ul>
+          <li><a onclick="showToast('Opening Ivory Lehengas')">Ivory Lehengas</a></li>
+          <li><a onclick="showToast('Opening Printed Lehengas')">Printed Lehengas</a></li>
+          <li><a onclick="showToast('Opening Red Anarkali Suits')">Red Anarkali Suits</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE FIXED SINGLE-ROW HEADER ================= -->
+  <div class="mob-header">
+    <div class="mob-left">
+      <button class="mob-btn" aria-label="Menu" onclick="showToast('Opening Menu')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <button class="mob-btn" aria-label="Search" onclick="showToast('Opening Search')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mob-center">
+      <span class="mob-logo">Ethnic Store</span>
+    </div>
+
+    <div class="mob-right">
+      <button class="mob-btn" aria-label="Account" onclick="document.getElementById('signInModal').classList.add('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+      </button>
+      <button class="mob-btn" aria-label="Cart" onclick="openDrawer('Cart')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="18" cy="20" r="1.5"></circle>
+          <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H6.5"></path>
+        </svg>
+        <span class="mob-cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE SCROLLABLE CATEGORY STRIP ================= -->
+  <div class="mob-cat-strip">
+    <div class="mob-cat-item" onclick="showToast('Opening Sarees')">
+      <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=300&q=80" alt="Sarees" />
+      <span>SAREES</span>
+    </div>
+    <div class="mob-cat-item" onclick="showToast('Opening Salwar Kameez')">
+      <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=300&q=80" alt="Salwar Kameez" />
+      <span>SALWAR KAMEEZ</span>
+    </div>
+    <div class="mob-cat-item" onclick="showToast('Opening Lehengas')">
+      <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=300&q=80" alt="Lehengas" />
+      <span>LEHENGAS</span>
+    </div>
+    <div class="mob-cat-item" onclick="showToast('Opening Indowestern')">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80" alt="Indowestern" />
+      <span>INDOWESTERN</span>
+    </div>
+    <div class="mob-cat-item" onclick="showToast('Opening Jewellery')">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=300&q=80" alt="Jewellery" />
+      <span>JEWELLERY</span>
+    </div>
+  </div>
+
+  <!-- ================= HERO BANNER SLIDER ================= -->
+  <section class="hero-wrapper">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=80');">
+        <div class="hero-content">
+          <h1>Wear the Art of Luxury.</h1>
+          <p>Discover signature designer creations.</p>
+        </div>
+      </div>
+
+      <div class="hero-slide real-banner-slide" style="background-image:url('CB_WP_J_Dec16.webp');"></div>
+
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1400&q=80');">
+        <div class="hero-content">
+          <h1>Festive Edit 2026.</h1>
+          <p>Modern silhouettes blended with heritage embroidery.</p>
+        </div>
+      </div>
+
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Previous">&#8249;</button>
+      <button class="hero-arrow next" id="heroNext" aria-label="Next">&#8250;</button>
+
+      <div class="hero-pills" id="heroPills"></div>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= 7-CARD STORY STRIP ================= -->
+  <section class="story-strip-wrapper">
+    <button class="story-arrow prev" onclick="scrollStories(-1)">&#8249;</button>
+    <div class="story-track" id="storyTrack">
+      <div class="story-card" onclick="showToast('Opening: First Diwali look')">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80" alt="Look 1" />
+        <div class="story-caption">First Diwali look</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: Bridal glow')">
+        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=500&q=80" alt="Look 2" />
+        <div class="story-caption">would be it..</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: Festive drama')">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=500&q=80" alt="Look 3" />
+        <div class="story-caption">a little drama</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: Traditional edit')">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=500&q=80" alt="Look 4" />
+        <div class="story-caption">traditional</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: Royal jewellery')">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80" alt="Look 5" />
+        <div class="story-caption">the rich</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: Drape perfection')">
+        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=500&q=80" alt="Look 6" />
+        <div class="story-caption">outfit is such</div>
+      </div>
+      <div class="story-card" onclick="showToast('Opening: New launch')">
+        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=500&q=80" alt="Look 7" />
+        <div class="story-caption">27.11.2026</div>
+      </div>
+    </div>
+    <button class="story-arrow next" onclick="scrollStories(1)">&#8250;</button>
+  </section>
+
+  <!-- ================= 4-ICON FEATURE BAR ================= -->
+  <section class="feature-strip">
+    <div class="feature-item" onclick="showToast('Opening Deep Discount Sale')">
+      <svg viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="17" stroke-dasharray="3 2"/>
+        <path d="M12 24a12 12 0 0 1 24 0"/>
+        <path d="M19 20h10l-1 8H20l-1-8z"/>
+        <text x="24" y="26.5" text-anchor="middle" font-size="6.5" fill="#2c2c2c" stroke="none" font-family="Poppins, sans-serif" font-weight="600">DEAL</text>
+      </svg>
+      <span>DEEP DISCOUNT SALE</span>
+    </div>
+    <div class="feature-item" onclick="showToast('Opening Express Shipping')">
+      <svg viewBox="0 0 48 48">
+        <path d="M18 17l10-5 10 5v12l-10 5-10-5V17z"/>
+        <path d="M18 17l10 5 10-5M28 22v12"/>
+        <path d="M8 20h7M6 25h9M9 30h6"/>
+      </svg>
+      <span>EXPRESS SHIPPING</span>
+    </div>
+    <div class="feature-item" onclick="showToast('Opening New Arrivals')">
+      <svg viewBox="0 0 48 48">
+        <rect x="12" y="13" width="24" height="20" rx="2"/>
+        <path d="M12 19h24"/>
+        <text x="24" y="28.5" text-anchor="middle" font-size="7.5" fill="#2c2c2c" stroke="none" font-family="Poppins, sans-serif" font-weight="600">NEW</text>
+      </svg>
+      <span>NEW ARRIVALS</span>
+    </div>
+    <div class="feature-item" onclick="showToast('Opening Ready Made')">
+      <svg viewBox="0 0 48 48">
+        <path d="M20 11h8l-1 6 5 5-4 3 6 12H14l6-12-4-3 5-5-1-6z"/>
+        <path d="M21 17h6"/>
+      </svg>
+      <span>READY MADE</span>
+    </div>
+  </section>
+
+  <!-- ================= INDIAN WEDDING OUTFITS ================= -->
+  <section class="wedding-outfits-section">
+    <h2 class="wedding-section-title">INDIAN WEDDING OUTFITS</h2>
+    <div class="wedding-grid">
+      <div class="wedding-card" onclick="showToast('Opening Lehengas')">
+        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=85" alt="Lehengas" />
+        <span class="wedding-card-label">Lehengas</span>
+      </div>
+      <div class="wedding-card" onclick="showToast('Opening Sarees')">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=85" alt="Sarees" />
+        <span class="wedding-card-label">Sarees</span>
+      </div>
+      <div class="wedding-card" onclick="showToast('Opening Salwar Kameez')">
+        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=85" alt="Salwar Kameez" />
+        <span class="wedding-card-label">Salwar Kameez</span>
+      </div>
+      <div class="wedding-card" onclick="showToast('Opening Sherwanis')">
+        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=600&q=85" alt="Sherwanis" />
+        <span class="wedding-card-label">Sherwanis</span>
+      </div>
+      <div class="wedding-card" onclick="showToast('Opening Kurta Pyjama')">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=85" alt="Kurta Pyjama" />
+        <span class="wedding-card-label">Kurta Pyjama</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAREES UNDER 1500 + BENTO GRID ================= -->
+  <section class="bento-section">
+    <div class="bento-headers">
+      <h2>SAREES UNDER 1500</h2>
+      <h2>SIGNATURE COLLECTIONS</h2>
+    </div>
+    <div class="bento-grid">
+      <div class="sarees-tall-card" onclick="showToast('Opening Sarees Under 1500')">
+        <img src="CB_SB7_IND_Aug26.webp" alt="Sarees Under 1500" />
+      </div>
+      <div class="bento-right-grid">
+        <div class="bento-card" onclick="showToast('Opening Designer Lehenga')">
+          <img src="CB_SB8_Aug26.webp" alt="Designer Lehenga" />
+        </div>
+        <div class="bento-card" onclick="showToast('Opening Designer Salwar Kameez')">
+          <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=85" alt="Designer Salwar Kameez" />
+          <div class="bento-card-overlay">Salwar Kameez</div>
+        </div>
+        <div class="bento-card" onclick="showToast('Opening Designer Sarees')">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=85" alt="Designer Sarees" />
+          <div class="bento-card-overlay">Sarees</div>
+        </div>
+        <div class="bento-card" onclick="showToast('Opening All Collections')">
+          <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=600&q=85" alt="View More" />
+          <div class="bento-card-overlay">View More...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHAADI ESSENTIALS ================= -->
+  <section class="shaadi-essentials-wrap">
+    <div class="shaadi-essentials-box">
+      <h2 class="shaadi-essentials-title">SHAADI ESSENTIALS</h2>
+      <div class="shaadi-grid">
+        <div class="shaadi-card" onclick="showToast('Opening Earrings')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=500&q=85" alt="Earrings" />
+          </div>
+          <span class="shaadi-card-label">Earrings</span>
+        </div>
+        <div class="shaadi-card" onclick="showToast('Opening Neck Jewellery')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=85" alt="Neck Jewellery" />
+          </div>
+          <span class="shaadi-card-label">Neck Jewellery</span>
+        </div>
+        <div class="shaadi-card" onclick="showToast('Opening Head Jewellery')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=85" alt="Head Jewellery" />
+          </div>
+          <span class="shaadi-card-label">Head Jewellery</span>
+        </div>
+        <div class="shaadi-card" onclick="showToast('Opening Hand Jewellery')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=85" alt="Hand Jewellery" />
+          </div>
+          <span class="shaadi-card-label">Hand Jewellery</span>
+        </div>
+        <div class="shaadi-card" onclick="showToast('Opening Bags & Clutches')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=85" alt="Bags & Clutches" />
+          </div>
+          <span class="shaadi-card-label">Bags &amp; Clutches</span>
+        </div>
+        <div class="shaadi-card" onclick="showToast('Opening Footwear')">
+          <div class="shaadi-card-img">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=85" alt="Footwear" />
+          </div>
+          <span class="shaadi-card-label">Footwear</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FESTIVE HIGHLIGHTS ================= -->
+  <section class="festive-highlights-wrap">
+    <h2 class="festive-highlights-title">FESTIVE HIGHLIGHTS</h2>
+    <div class="festive-grid">
+      <div class="festive-card" onclick="showToast('Opening Plus Size')"><span>Plus Size</span></div>
+      <div class="festive-card" onclick="showToast('Opening Blouse')"><span>Blouse</span></div>
+      <div class="festive-card" onclick="showToast('Opening Pre-draped Sarees')"><span>Pre-draped Sarees</span></div>
+      <div class="festive-card" onclick="showToast('Opening Best seller')"><span>Best seller</span></div>
+    </div>
+  </section>
+
+  <!-- ================= PRE WEDDING FESTIVITIES ================= -->
+  <section class="pre-wedding-wrap">
+    <h2 class="pre-wedding-title">PRE WEDDING FESTIVITIES</h2>
+    <div class="pre-wedding-grid">
+      <div class="pw-card" onclick="showToast('Opening Wedding Outfits')">
+        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=700&q=85" alt="Wedding" />
+        <span class="pw-card-label">Wedding</span>
+      </div>
+      <div class="pw-card" onclick="showToast('Opening Engagement Outfits')">
+        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=85" alt="Engagement" />
+        <span class="pw-card-label">Engagement</span>
+      </div>
+      <div class="pw-card" onclick="showToast('Opening Haldi Outfits')">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85" alt="Haldi" />
+        <span class="pw-card-label">Haldi</span>
+      </div>
+      <div class="pw-card" onclick="showToast('Opening Mehendi Outfits')">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Mehendi" />
+        <span class="pw-card-label">Mehendi</span>
+      </div>
+      <div class="pw-card" onclick="showToast('Opening Sangeet Outfits')">
+        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=85" alt="Sangeet" />
+        <span class="pw-card-label">Sangeet</span>
+      </div>
+      <div class="pw-card" onclick="showToast('Opening Cocktail Outfits')">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Cocktail" />
+        <span class="pw-card-label">Cocktail</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THEMES ================= -->
+  <section class="themes-wrap">
+    <div class="themes-box">
+      <div class="themes-header">
+        Themes - Our Personalized Selections
+        <a onclick="showToast('Opening All Themes')">View All</a>
+      </div>
+      <div class="themes-slider-outer">
+        <button class="theme-arrow left" onclick="scrollThemes(-1)" aria-label="Previous">&#8249;</button>
+        <div class="themes-track" id="themesTrack">
+          <div class="theme-card" onclick="showToast('Opening Custom Size Indian Wedding Outfits')">
+            <div class="theme-card-img">
+              <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=85" alt="Custom Size" />
+            </div>
+            <div class="theme-card-caption">Custom Size Indian Wedding Outfits</div>
+          </div>
+          <div class="theme-card" onclick="showToast('Opening Black Tie Wedding Guest Outfit')">
+            <div class="theme-card-img">
+              <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=600&q=85" alt="Black Tie" />
+            </div>
+            <div class="theme-card-caption">Black Tie Wedding Guest Outfit</div>
+          </div>
+          <div class="theme-card" onclick="showToast('Opening Cocktail Dresses For Wedding')">
+            <div class="theme-card-img">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=85" alt="Cocktail" />
+            </div>
+            <div class="theme-card-caption">Cocktail Dresses For Wedding</div>
+          </div>
+          <div class="theme-card" onclick="showToast('Opening Fast Delivery Indian Wedding Outfits')">
+            <div class="theme-card-img">
+              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=85" alt="Fast Delivery" />
+            </div>
+            <div class="theme-card-caption">Fast Delivery Indian Wedding Outfits</div>
+          </div>
+          <div class="theme-card" onclick="showToast('Opening Fusion Looks For Wedding Reception')">
+            <div class="theme-card-img">
+              <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=600&q=85" alt="Fusion Looks" />
+            </div>
+            <div class="theme-card-caption">Fusion Looks For Wedding Reception</div>
+          </div>
+        </div>
+        <button class="theme-arrow right" onclick="scrollThemes(1)" aria-label="Next">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICE FEATURES BAR ================= -->
+  <section class="service-features-wrap">
+    <div class="service-features-grid">
+      <div class="sf-item">
+        <svg class="sf-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 28V12a2 2 0 1 1 4 0v10"/>
+          <path d="M22 22V10a2 2 0 1 1 4 0v12"/>
+          <path d="M26 22v-9a2 2 0 1 1 4 0v11"/>
+          <path d="M30 24v-6a2 2 0 1 1 4 0v12c0 7-4 12-11 12-6 0-10-4-11-10l-2-6a2 2 0 1 1 3.8-1.2L16 28"/>
+        </svg>
+        <div class="sf-text">
+          <h4>GREAT SELECTION</h4>
+          <p>With over 3000 new designs available weekly, we offer you the latest, widest and trendy designs in vogue for the season.</p>
+        </div>
+      </div>
+      <div class="sf-item">
+        <svg class="sf-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="24" cy="17" rx="14" ry="6"/>
+          <path d="M10 17v10c0 3.3 6.3 6 14 6s14-2.7 14-6V17"/>
+          <path d="M10 27c0 3.3 6.3 6 14 6h14v5H24"/>
+        </svg>
+        <div class="sf-text">
+          <h4>MADE TO MEASURE</h4>
+          <p>All products are custom designed carefully by over 70 designers and tailors to give you the best look.</p>
+        </div>
+      </div>
+      <div class="sf-item">
+        <svg class="sf-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="16" width="22" height="16" rx="1.5"/>
+          <path d="M28 21h7l5 5v6H28V21z"/>
+          <circle cx="14" cy="34" r="3.5"/>
+          <circle cx="34" cy="34" r="3.5"/>
+        </svg>
+        <div class="sf-text">
+          <h4>ON TIME DELIVERY</h4>
+          <p>Be it Eid or any festive occasion we would ensure we keep our delivery timelines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO & FOOTER ================= -->
+  <section class="seo-wrap">
+    <h3>Your Ethnic Wardrobe: Where Tradition Meets Trend</h3>
+    <p>Discover an exclusive range of Indian ethnic wear including bridal lehengas, designer sarees, salwar kameez, sherwanis, Indo-western sets, and curated jewellery. Whether you are shopping for a wedding, engagement, haldi, mehendi, sangeet, or festive celebration, find custom-stitched outfits crafted for your exact measurements with worldwide delivery.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a onclick="showToast('Opening About Us')">About Us</a></li>
+          <li><a onclick="showToast('Opening Fashion Blog')">Fashion Blog</a></li>
+          <li><a onclick="showToast('Opening Lookbook')">Lookbook</a></li>
+          <li><a onclick="showToast('Opening Store Locator')">Store Locator</a></li>
+          <li><a onclick="showToast('Opening Reviews')">Customer Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a onclick="showToast('Opening Contact Us')">Contact Us</a></li>
+          <li><a onclick="showToast('Opening Track Order')">Track Your Order</a></li>
+          <li><a onclick="showToast('Opening Size Guide')">Size &amp; Measurement Guide</a></li>
+          <li><a onclick="showToast('Opening FAQs')">FAQs</a></li>
+          <li><a onclick="showToast('Opening Bulk Orders')">Bulk / Bridal Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a onclick="showToast('Opening Shipping Policy')">Shipping Policy</a></li>
+          <li><a onclick="showToast('Opening Return & Exchange')">Returns &amp; Exchanges</a></li>
+          <li><a onclick="showToast('Opening Cancellation Policy')">Cancellation Policy</a></li>
+          <li><a onclick="showToast('Opening Privacy Policy')">Privacy Policy</a></li>
+          <li><a onclick="showToast('Opening Terms of Use')">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop By</h4>
+        <ul>
+          <li><a onclick="showToast('Opening Lehengas')">Bridal Lehengas</a></li>
+          <li><a onclick="showToast('Opening Sarees')">Designer Sarees</a></li>
+          <li><a onclick="showToast('Opening Salwar Kameez')">Salwar Kameez</a></li>
+          <li><a onclick="showToast('Opening Men Ethnic')">Men's Sherwanis &amp; Kurtas</a></li>
+          <li><a onclick="showToast('Opening Jewellery')">Shaadi Jewellery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe for festive drops, wedding edits, and exclusive member offers.</p>
+        <form class="news-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Join</button>
+        </form>
+        <div class="social-row">
+          <div class="social-btn" onclick="showToast('Opening Instagram')">IG</div>
+          <div class="social-btn" onclick="showToast('Opening Facebook')">FB</div>
+          <div class="social-btn" onclick="showToast('Opening YouTube')">YT</div>
+          <div class="social-btn" onclick="showToast('Opening Pinterest')">PT</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Ethnic Wear Store. All rights reserved.</div>
+      <div class="payments">
+        <span class="pay-pill">UPI</span>
+        <span class="pay-pill">VISA</span>
+        <span class="pay-pill">MASTERCARD</span>
+        <span class="pay-pill">RUPAY</span>
+        <span class="pay-pill">PAYPAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS, DRAWER, TOAST & WHATSAPP ================= -->
+  <div class="store-overlay" id="signInModal">
+    <div class="store-modal">
+      <button class="btn-close" onclick="closeModals()">&times;</button>
+      <h3>Sign In</h3>
+      <input type="text" id="loginEmail" placeholder="Enter Email or Mobile Number" />
+      <button class="btn-pink" onclick="doSignIn()">Continue</button>
+    </div>
+  </div>
+
+  <div class="store-drawer" id="sideDrawer">
+    <div class="drawer-head">
+      <h3 id="drawerTitle" style="font-family:'Playfair Display',serif;font-size:20px;">Cart</h3>
+      <button class="btn-close" style="position:static;" onclick="closeDrawer()">&times;</button>
+    </div>
+    <div id="drawerBody" style="font-size:13px;color:#555;">Your list is currently empty.</div>
+  </div>
+
+  <div class="store-toast" id="toastBox"></div>
+
+  <div class="wa-float-btn" onclick="showToast('Opening WhatsApp Support')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </div>
+
+  <!-- ================= CLEAN UNIFIED SCRIPT ================= -->
+  <script>
+    // Toast notification helper
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
+    }
+
+    // Sync desktop body padding with the exact height of the fixed top bar + main header
+    function syncDesktopHeaderHeight() {
+      if (window.innerWidth > 768) {
+        const fixedTop = document.getElementById('desktopFixedTop');
+        if (fixedTop) {
+          document.documentElement.style.setProperty('--desktop-fixed-h', Math.ceil(fixedTop.getBoundingClientRect().height) + 'px');
+        }
+      }
+    }
+    window.addEventListener('load', syncDesktopHeaderHeight);
+    window.addEventListener('resize', syncDesktopHeaderHeight);
+    syncDesktopHeaderHeight();
+
+    // Header actions (Currency, Sign In, Shortlist, Cart, Search)
+    const currencyBtn = document.getElementById('currencyBtn');
+    const currencyMenu = document.getElementById('currencyMenu');
+    currencyBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currencyMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', () => currencyMenu.classList.remove('open'));
+
+    document.getElementById('signInBtn').addEventListener('click', () => {
+      document.getElementById('signInModal').classList.add('open');
+    });
+    document.getElementById('shortlistBtn').addEventListener('click', () => openDrawer('Shortlist'));
+    document.getElementById('cartBtn').addEventListener('click', () => openDrawer('Cart'));
+
+    const searchBtn = document.getElementById('desktopSearchBtn');
+    const searchInput = document.getElementById('desktopSearchInput');
+    searchBtn.addEventListener('click', () => {
+      const q = searchInput.value.trim();
+      showToast(q ? 'Searching for "' + q + '"...' : 'Type something to search');
+    });
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+
+    function setCurrency(code, sym) {
+      document.getElementById('currencyLabel').textContent = code;
+      showToast('Currency switched to ' + code + ' (' + sym + ')');
+    }
+    function closeModals() {
+      document.getElementById('signInModal').classList.remove('open');
+    }
+    function doSignIn() {
+      const val = document.getElementById('loginEmail').value.trim();
+      if (!val) { showToast('Please enter email or mobile'); return; }
+      document.getElementById('userLabel').textContent = val.split('@')[0].slice(0, 8);
+      closeModals();
+      showToast('Signed in successfully');
+    }
+    function openDrawer(title) {
+      document.getElementById('drawerTitle').textContent = title;
+      document.getElementById('sideDrawer').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+
+    // Wedding hover mega menu
+    (function initMegaMenu() {
+      const weddingLink = document.getElementById('weddingNavLink');
+      const mega = document.getElementById('weddingMegaMenu');
+      if (!weddingLink || !mega) return;
+      let closeTimer = null;
+
+      function openMenu() {
+        clearTimeout(closeTimer);
+        const rect = weddingLink.getBoundingClientRect();
+        mega.style.top = Math.round(rect.bottom + 10) + 'px';
+        mega.classList.add('open');
+        weddingLink.classList.add('nav-wedding-active');
+      }
+      function scheduleClose() {
+        closeTimer = setTimeout(() => {
+          mega.classList.remove('open');
+          weddingLink.classList.remove('nav-wedding-active');
+        }, 160);
+      }
+
+      weddingLink.addEventListener('mouseenter', openMenu);
+      weddingLink.addEventListener('mouseleave', scheduleClose);
+      mega.addEventListener('mouseenter', openMenu);
+      mega.addEventListener('mouseleave', scheduleClose);
+    })();
+
+    // Hero slider with 5-second auto fade & synced pills
+    (function initHeroSlider() {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dotsWrap = document.getElementById('heroDots');
+      const pillsWrap = document.getElementById('heroPills');
+      const pillSets = [
+        ['LEHENGAS', 'INDO-WESTERN', 'SALWAR-KAMEEZ'],
+        ['SILVER JEWELLERY', 'NECK JEWELLERY', 'EARRINGS'],
+        ['FESTIVE EDIT', 'BRIDAL', 'DESIGNER']
+      ];
+      let idx = 0;
+
+      slides.forEach((_, i) => {
+        const d = document.createElement('span');
+        d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+        d.onclick = () => goSlide(i);
+        dotsWrap.appendChild(d);
+      });
+      const dots = dotsWrap.querySelectorAll('.hero-dot');
+
+      function updatePills() {
+        const labels = pillSets[idx] || pillSets[0];
+        pillsWrap.innerHTML = labels
+          .map((l) => `<button class="hero-pill" onclick="showToast('Opening ${l}')">${l}</button>`)
+          .join('');
+      }
+
+      function goSlide(n) {
+        slides[idx].classList.remove('active');
+        dots[idx].classList.remove('active');
+        idx = (n + slides.length) % slides.length;
+        slides[idx].classList.add('active');
+        dots[idx].classList.add('active');
+        updatePills();
+      }
+
+      updatePills();
+      document.getElementById('heroPrev').onclick = () => goSlide(idx - 1);
+      document.getElementById('heroNext').onclick = () => goSlide(idx + 1);
+      setInterval(() => goSlide(idx + 1), 5000);
+    })();
+
+    // Horizontal scrollers
+    function scrollStories(dir) {
+      const track = document.getElementById('storyTrack');
+      if (track) track.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    }
+    function scrollThemes(dir) {
+      const track = document.getElementById('themesTrack');
+      if (track) track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+    }
+  </script>
+  <!-- DESKTOP ONLY: KEEP NAVIGATION BAR FIXED BELOW THE HEADER (Paste right above </body>) -->
+<style>
+  @media (min-width: 769px) {
+    .nav-bar {
+      position: fixed !important;
+      top: var(--desktop-fixed-h, 102px) !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 8999 !important;
+      background: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    /* Push page content down by combined height of top bar, header, and nav bar */
+    body {
+      padding-top: var(--desktop-total-fixed-h, 146px) !important;
+    }
+  }
+</style>
+
+<script>
+  (function syncDesktopNavFixedOffset() {
+    function updateTotalHeight() {
+      if (window.innerWidth <= 768) return;
+      const fixedTop = document.getElementById('desktopFixedTop');
+      const navBar = document.getElementById('desktopNavBar');
+      if (fixedTop && navBar) {
+        const topH = Math.ceil(fixedTop.getBoundingClientRect().height);
+        const navH = Math.ceil(navBar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--desktop-fixed-h', topH + 'px');
+        document.documentElement.style.setProperty('--desktop-total-fixed-h', (topH + navH) + 'px');
+      }
+    }
+
+    updateTotalHeight();
+    window.addEventListener('load', updateTotalHeight);
+    window.addEventListener('resize', updateTotalHeight);
+  })();
+</script>
+<!-- MOBILE ONLY: SLIDE-OUT NAVIGATION DRAWER (Paste right above </body>) -->
+<style>
+  @media (min-width: 769px) {
+    .mob-nav-overlay,
+    .mob-nav-drawer {
+      display: none !important;
+    }
+  }
+
+  .mob-nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .mob-nav-overlay.open {
+    display: block;
+    opacity: 1;
+  }
+
+  .mob-nav-drawer {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    max-width: 82vw;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 10001;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.16);
+    transition: left 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+  }
+  .mob-nav-drawer.open {
+    left: 0;
+  }
+
+  .mob-nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0e8ea;
+  }
+  .mob-nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111111;
+  }
+  .mob-nav-close {
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #444444;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .mob-nav-links {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    flex: 1;
+  }
+  .mob-nav-links li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #222222;
+    border-bottom: 1px solid #f6f2f3;
+    cursor: pointer;
+  }
+  .mob-nav-links li a:active {
+    background: #f9eef1;
+    color: #d62872;
+  }
+  .mob-nav-links li a span.arrow {
+    color: #999999;
+    font-size: 16px;
+  }
+
+  .mob-nav-footer {
+    padding: 14px 18px;
+    background: #fafafa;
+    border-top: 1px solid #f0e8ea;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mob-nav-footer button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d62872;
+    background: #d62872;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+</style>
+
+<!-- Overlay & Slide-Out Drawer -->
+<div class="mob-nav-overlay" id="mobNavOverlay"></div>
+
+<aside class="mob-nav-drawer" id="mobNavDrawer" aria-label="Mobile Navigation">
+  <div class="mob-nav-head">
+    <span class="mob-nav-title">Menu</span>
+    <button class="mob-nav-close" id="mobNavClose" aria-label="Close Menu">&times;</button>
+  </div>
+
+  <ul class="mob-nav-links" id="mobNavLinks">
+    <li><a href="#" data-label="Wedding">Wedding <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Plus-Size">Plus-Size <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Signature">Signature <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Lehenga">Lehenga <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Salwar Kameez">Salwar Kameez <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Saree">Saree <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Indowestern Sets">Indowestern Sets <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Jewellery">Jewellery <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Men">Men <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Kids">Kids <span class="arrow">&#8250;</span></a></li>
+    <li><a href="#" data-label="Discover">Discover <span class="arrow">&#8250;</span></a></li>
+  </ul>
+
+  <div class="mob-nav-footer">
+    <button type="button" id="mobNavSignIn">Sign In / Account</button>
+  </div>
+</aside>
+
+<script>
+  (function initMobileNavDrawer() {
+    const menuBtn = document.querySelector('.mob-header button[aria-label="Menu"]');
+    const drawer = document.getElementById('mobNavDrawer');
+    const overlay = document.getElementById('mobNavOverlay');
+    const closeBtn = document.getElementById('mobNavClose');
+    const signInBtn = document.getElementById('mobNavSignIn');
+    const links = document.querySelectorAll('#mobNavLinks a');
+
+    if (!menuBtn || !drawer || !overlay) return;
+
+    function openNav() {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNav() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Override existing toast-only onclick on the hamburger button
+    menuBtn.onclick = function (e) {
+      e.preventDefault();
+      openNav();
+    };
+
+    closeBtn.addEventListener('click', closeNav);
+    overlay.addEventListener('click', closeNav);
+
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const label = link.getAttribute('data-label') || link.textContent.trim();
+        closeNav();
+        if (typeof showToast === 'function') showToast('Opening ' + label);
+      });
+    });
+
+    if (signInBtn) {
+      signInBtn.addEventListener('click', () => {
+        closeNav();
+        const modal = document.getElementById('signInModal');
+        if (modal) modal.classList.add('open');
+      });
+    }
+  })();
+</script>
+<!-- MOBILE ONLY: ACCORDION SUBCATEGORIES INSIDE NAVIGATION DRAWER (Paste right above </body>) -->
+<style>
+  .mob-nav-links li {
+    border-bottom: 1px solid #f6f2f3;
+  }
+  .mob-nav-links li > a.mob-cat-toggle {
+    border-bottom: none !important;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .mob-nav-links li.expanded > a.mob-cat-toggle {
+    background: #fcf4f7;
+    color: #d62872;
+  }
+  .mob-nav-links li > a.mob-cat-toggle span.arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .mob-nav-links li.expanded > a.mob-cat-toggle span.arrow {
+    transform: rotate(90deg);
+    color: #d62872;
+  }
+
+  /* Subcategory dropdown container */
+  .mob-sub-menu {
+    display: none;
+    list-style: none;
+    padding: 4px 0 10px;
+    margin: 0;
+    background: #fafafa;
+  }
+  .mob-nav-links li.expanded > .mob-sub-menu {
+    display: block;
+  }
+
+  .mob-sub-group-title {
+    padding: 8px 24px 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #888888;
+  }
+
+  .mob-sub-menu li {
+    border-bottom: none !important;
+  }
+  .mob-sub-menu li a {
+    display: block;
+    padding: 8px 24px 8px 30px !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: 0.2px !important;
+    color: #444444 !important;
+    border-bottom: none !important;
+  }
+  .mob-sub-menu li a:active {
+    background: #f3e6eb;
+    color: #d62872 !important;
+  }
+</style>
+
+<script>
+  (function initMobileAccordionMenu() {
+    const navList = document.getElementById('mobNavLinks');
+    const drawer = document.getElementById('mobNavDrawer');
+    const overlay = document.getElementById('mobNavOverlay');
+    if (!navList) return;
+
+    const categoryData = {
+      'Wedding': [
+        { title: 'Occasions', items: ['Bridal', 'Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Cocktail', 'Wedding Reception'] },
+        { title: 'For the Bride', items: ['Bridal Lehengas', 'Bridal Sarees', 'Bridal Salwar Suits', 'Dresses & Gowns', 'Indowestern Outfits', 'Bridal Jewellery'] },
+        { title: 'For the Groom', items: ['Sherwanis', 'Kurta Pyjama', 'Jackets', 'Suits', 'Footwears'] },
+        { title: 'Trending', items: ['Ivory Lehengas', 'Printed Lehengas', 'Red Anarkali Suits'] }
+      ],
+      'Plus-Size': [
+        { title: 'Categories', items: ['Plus Size Lehengas', 'Plus Size Salwar Kameez', 'Plus Size Sarees', 'Plus Size Gowns', 'Plus Size Kurtis'] },
+        { title: 'Occasions', items: ['Wedding Wear', 'Festive Wear', 'Party Wear'] }
+      ],
+      'Signature': [
+        { title: 'Designer Edit', items: ['Signature Lehengas', 'Signature Sarees', 'Signature Salwar Kameez', 'Signature Indowestern'] }
+      ],
+      'Lehenga': [
+        { title: 'By Style', items: ['Bridal Lehengas', 'Party Wear Lehengas', 'Printed Lehengas', 'Mirror Work Lehengas', 'Net Lehengas', 'Silk Lehengas'] },
+        { title: 'By Color', items: ['Red Lehengas', 'Pink Lehengas', 'Ivory & White', 'Pastel Lehengas'] }
+      ],
+      'Salwar Kameez': [
+        { title: 'By Style', items: ['Anarkali Suits', 'Punjabi Suits', 'Palazzo Suits', 'Straight Cut Suits', 'Sharara & Gharara', 'Churidar Suits'] },
+        { title: 'Occasions', items: ['Festive Suits', 'Wedding Suits', 'Casual Suits'] }
+      ],
+      'Saree': [
+        { title: 'By Style', items: ['Banarasi Sarees', 'Silk Sarees', 'Georgette Sarees', 'Organza Sarees', 'Pre-draped Sarees', 'Bridal Sarees'] },
+        { title: 'Essentials', items: ['Ready-made Blouses', 'Saree Shapewear'] }
+      ],
+      'Indowestern Sets': [
+        { title: 'Styles', items: ['Dhoti Sets', 'Cape Sets', 'Jacket Sets', 'Co-ord Sets', 'Draped Skirts', 'Evening Gowns'] }
+      ],
+      'Jewellery': [
+        { title: 'Categories', items: ['Earrings', 'Neck Jewellery', 'Head Jewellery', 'Hand Jewellery', 'Bangles', 'Bridal Sets'] }
+      ],
+      'Men': [
+        { title: 'Clothing', items: ['Sherwanis', 'Kurta Pyjama', 'Nehru Jackets', 'Indowestern Men', 'Dhoti Kurta'] },
+        { title: 'Accessories', items: ['Mojris & Footwear', 'Dupattas & Stoles'] }
+      ],
+      'Kids': [
+        { title: 'Girls', items: ['Kids Lehengas', 'Kids Salwar Kameez', 'Kids Gowns'] },
+        { title: 'Boys', items: ['Boys Kurta Pyjama', 'Boys Sherwanis', 'Boys Jackets'] }
+      ],
+      'Discover': [
+        { title: 'Collections', items: ['New Arrivals', 'Best Sellers', 'Ready to Ship', 'Sarees Under 1500', 'Festive Highlights', 'Deep Discount Sale'] }
+      ]
+    };
+
+    function closeMobileDrawer() {
+      if (drawer) drawer.classList.remove('open');
+      if (overlay) overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    const items = Array.from(navList.querySelectorAll(':scope > li'));
+    items.forEach((li) => {
+      const topLink = li.querySelector(':scope > a');
+      if (!topLink) return;
+
+      const label = topLink.getAttribute('data-label') || topLink.textContent.replace('›', '').trim();
+      const groups = categoryData[label];
+      if (!groups) return;
+
+      topLink.classList.add('mob-cat-toggle');
+
+      // Build nested subcategory list
+      const subUl = document.createElement('ul');
+      subUl.className = 'mob-sub-menu';
+
+      groups.forEach((group) => {
+        if (group.title) {
+          const heading = document.createElement('li');
+          heading.className = 'mob-sub-group-title';
+          heading.textContent = group.title;
+          subUl.appendChild(heading);
+        }
+
+        group.items.forEach((subName) => {
+          const subLi = document.createElement('li');
+          const subA = document.createElement('a');
+          subA.href = '#';
+          subA.textContent = subName;
+          subA.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeMobileDrawer();
+            if (typeof showToast === 'function') showToast('Opening ' + subName);
+          });
+          subLi.appendChild(subA);
+          subUl.appendChild(subLi);
+        });
+      });
+
+      li.appendChild(subUl);
+
+      // Replace old click handler with accordion toggle
+      const newTopLink = topLink.cloneNode(true);
+      topLink.parentNode.replaceChild(newTopLink, topLink);
+
+      newTopLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = li.classList.contains('expanded');
+        // Close other open categories so the menu stays clean
+        items.forEach((other) => other.classList.remove('expanded'));
+        if (!isOpen) li.classList.add('expanded');
+      });
+    });
+  })();
+</script>
+<!-- CATEGORY COLLECTION LISTING PAGE: DESKTOP + MOBILE + AUTO IMAGE RATIO (Paste right above </body>) -->
+<style>
+  /* Hide/Show main listing view */
+  #collectionPageView {
+    display: none;
+    width: 100%;
+    padding: 18px 10.5% 50px;
+    background: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    color: #222222;
+    min-height: 70vh;
+  }
+  #collectionPageView.active {
+    display: block;
+  }
+
+  /* Breadcrumb & Back Row */
+  .col-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: #666666;
+  }
+  .col-breadcrumb a {
+    color: #333333;
+    cursor: pointer;
+  }
+  .col-breadcrumb a:hover {
+    color: #d62872;
+  }
+  .col-back-btn {
+    background: none;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-family: 'Poppins', sans-serif;
+    color: #333333;
+    cursor: pointer;
+  }
+  .col-back-btn:hover {
+    border-color: #d62872;
+    color: #d62872;
+  }
+
+  /* Desktop Main Layout: Sidebar + Products */
+  .col-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Left Filter Sidebar (Desktop) */
+  .col-sidebar {
+    border-right: 1px solid #f0e8ea;
+    padding-right: 18px;
+  }
+  .col-sidebar-head {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222222;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+    margin-bottom: 4px;
+  }
+  .col-filter-group {
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .col-filter-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #333333;
+    cursor: pointer;
+    text-align: left;
+  }
+  .col-filter-options {
+    display: none;
+    padding: 0 0 12px;
+    font-size: 11.5px;
+    color: #555555;
+  }
+  .col-filter-group.open .col-filter-options {
+    display: block;
+  }
+  .col-filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+
+  /* Right Controls Bar */
+  .col-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .col-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #222222;
+  }
+  .col-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .col-grid-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .col-grid-btn {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #444444;
+  }
+  .col-grid-btn.active {
+    border-color: #d62872;
+    color: #d62872;
+    font-weight: 600;
+  }
+  .col-sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #444444;
+  }
+  .col-sort-select {
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    background: #ffffff;
+    color: #333333;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Demo Upload Bar */
+  .col-upload-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fafafa;
+    border: 1px dashed #d8c8ce;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 11.5px;
+    color: #555555;
+  }
+  .col-upload-btn {
+    background: #d62872;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .col-upload-btn:hover {
+    background: #b51f5f;
+  }
+
+  /* Mobile Sort + Horizontal Filter Pills (Hidden on Desktop) */
+  .col-mob-controls {
+    display: none;
+  }
+
+  /* Product Grid */
+  .col-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .col-product-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .col-product-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Product Card with AUTOMATIC Image Aspect Ratio (1x1, 4x5, etc.) */
+  .prod-card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .prod-img-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f2f0;
+    line-height: 0;
+  }
+  .prod-img-wrap img {
+    width: 100%;
+    height: auto; /* Automatically matches natural 1:1, 4:5, or any ratio */
+    display: block;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+  }
+  .prod-card:hover .prod-img-wrap img {
+    transform: scale(1.03);
+  }
+  .prod-wish-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: #333333;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .prod-wish-btn.liked {
+    color: #d62872;
+  }
+
+  .prod-info {
+    padding: 9px 2px 4px;
+  }
+  .prod-tags {
+    font-size: 10px;
+    color: #d62872;
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+  .prod-subtag {
+    font-size: 10px;
+    color: #777777;
+    margin-bottom: 3px;
+  }
+  .prod-name {
+    font-size: 12px;
+    color: #333333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+  .prod-price {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 5px;
+  }
+  .prod-ship-badge {
+    display: inline-block;
+    background: #555555;
+    color: #ffffff;
+    font-size: 9.5px;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  /* Responsive Tablet */
+  @media (max-width: 1100px) {
+    #collectionPageView {
+      padding: 16px 4% 40px;
+    }
+    .col-product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Responsive Mobile (Matches Reference Screenshot) */
+  @media (max-width: 768px) {
+    #collectionPageView {
+      padding: 12px 12px 40px;
+    }
+    .col-sidebar,
+    .col-grid-toggle,
+    .col-sort-wrap {
+      display: none !important;
+    }
+    .col-layout {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .col-mob-controls {
+      display: block;
+      margin-bottom: 12px;
+    }
+    .col-mob-sort-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: #333333;
+    }
+    .col-mob-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .col-mob-pills::-webkit-scrollbar {
+      display: none;
+    }
+    .col-mob-pill {
+      flex: 0 0 auto;
+      border: 1px solid #d9d9d9;
+      border-radius: 20px;
+      background: #ffffff;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-family: 'Poppins', sans-serif;
+      color: #333333;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .col-product-grid,
+    .col-product-grid.cols-3,
+    .col-product-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px;
+    }
+    .prod-name {
+      font-size: 11px;
+    }
+    .prod-price {
+      font-size: 12.5px;
+    }
+  }
+</style>
+
+<!-- Collection Listing Page Container -->
+<main id="collectionPageView">
+  <div class="col-top-bar">
+    <div class="col-breadcrumb">
+      <a onclick="closeCollectionPage()">Home</a> &rsaquo;
+      <span id="colBreadcrumbName">Wedding</span> (<span id="colProductCount">2</span>)
+    </div>
+    <button class="col-back-btn" onclick="closeCollectionPage()">&#8592; Back to Home</button>
+  </div>
+
+  <!-- Mobile Controls (Sort + Horizontal Filter Pills) -->
+  <div class="col-mob-controls">
+    <div class="col-mob-sort-row">
+      <span>Sort</span>
+      <select class="col-sort-select" id="mobSortSelect" onchange="sortCollectionProducts(this.value)">
+        <option value="recommended">Recommended</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="col-mob-pills">
+      <span style="font-size:12px;font-weight:500;margin-right:4px;">Filter</span>
+      <button class="col-mob-pill" onclick="showToast('Color filter selected')">Color &#8964;</button>
+      <button class="col-mob-pill" onclick="showToast('Price filter selected')">Price (INR) &#8964;</button>
+      <button class="col-mob-pill" onclick="showToast('Size filter selected')">Size &#8964;</button>
+      <button class="col-mob-pill" onclick="showToast('Dispatch filter selected')">Dispatch &#8964;</button>
+      <button class="col-mob-pill" onclick="showToast('Fabric filter selected')">Fabric &#8964;</button>
+    </div>
+  </div>
+
+  <div class="col-layout">
+    <!-- Desktop Filter Sidebar -->
+    <aside class="col-sidebar">
+      <div class="col-sidebar-head">Filter</div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Color <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> Red</label>
+          <label><input type="checkbox" /> Pink</label>
+          <label><input type="checkbox" /> Navy Blue</label>
+          <label><input type="checkbox" /> Yellow</label>
+        </div>
+      </div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Price (INR) <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> Under ₹5,000</label>
+          <label><input type="checkbox" /> ₹5,000 - ₹10,000</label>
+          <label><input type="checkbox" /> Above ₹10,000</label>
+        </div>
+      </div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Size <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> XS / S</label>
+          <label><input type="checkbox" /> M / L</label>
+          <label><input type="checkbox" /> XL / XXL</label>
+        </div>
+      </div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Dispatch Days <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> Ships in 2 days</label>
+          <label><input type="checkbox" /> Ships in 7 days</label>
+        </div>
+      </div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Stitching Type <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> Ready to Ship</label>
+          <label><input type="checkbox" /> Made to Measure</label>
+        </div>
+      </div>
+
+      <div class="col-filter-group">
+        <button class="col-filter-btn" onclick="this.parentElement.classList.toggle('open')">Fabric <span>+</span></button>
+        <div class="col-filter-options">
+          <label><input type="checkbox" /> Silk</label>
+          <label><input type="checkbox" /> Georgette</label>
+          <label><input type="checkbox" /> Organza</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Product Content -->
+    <section>
+      <div class="col-toolbar">
+        <h1 class="col-title" id="colPageHeading">Wedding Outfits</h1>
+        <div class="col-toolbar-right">
+          <div class="col-grid-toggle">
+            <button class="col-grid-btn" onclick="setColGrid(2, this)">2</button>
+            <button class="col-grid-btn" onclick="setColGrid(3, this)">3</button>
+            <button class="col-grid-btn active" onclick="setColGrid(4, this)">4</button>
+          </div>
+          <div class="col-sort-wrap">
+            <span>Sort By :</span>
+            <select class="col-sort-select" id="deskSortSelect" onchange="sortCollectionProducts(this.value)">
+              <option value="recommended">Recommended</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Uploading 1x1 or 4x5 Product Images -->
+      <div class="col-upload-bar">
+        <span>Test auto aspect ratio (upload any 1x1, 4x5, or portrait image):</span>
+        <input type="file" id="demoProdFileInput" accept="image/*" style="display:none;" />
+        <button type="button" class="col-upload-btn" onclick="document.getElementById('demoProdFileInput').click()">+ Upload Product Image</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="col-product-grid" id="colProductGrid"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Initial 2 dummy products (different natural aspect ratios: 4:5 portrait & 1:1 square)
+  window._collectionProducts = [
+    {
+      id: 1,
+      name: 'Lavender Sequins Embroidered Chinon Lehenga',
+      price: 7470,
+      badge: 'Ready to Ship',
+      subtag: 'Made To Measure',
+      shipText: 'Ships in 2 working day(s)',
+      img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=640&h=800&q=85' // 4:5 portrait
+    },
+    {
+      id: 2,
+      name: 'Embroidered Bridal Silk Saree Edit',
+      price: 10656,
+      badge: 'Ready to Ship',
+      subtag: 'Made To Measure',
+      shipText: 'Ships in 5 working day(s)',
+      img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&h=700&q=85' // 1:1 square
+    }
+  ];
+
+  // Sections belonging to the homepage (hidden when collection page is open)
+  const homeSectionSelectors = [
+    '.mob-cat-strip',
+    '.hero-wrapper',
+    '.story-strip-wrapper',
+    '.feature-strip',
+    '.wedding-outfits-section',
+    '.bento-section',
+    '.shaadi-essentials-wrap',
+    '.festive-highlights-wrap',
+    '.pre-wedding-wrap',
+    '.themes-wrap',
+    '.service-features-wrap',
+    '.seo-wrap'
+  ];
+
+  function renderCollectionProducts(list) {
+    const grid = document.getElementById('colProductGrid');
+    const countEl = document.getElementById('colProductCount');
+    if (!grid) return;
+
+    countEl.textContent = list.length;
+    grid.innerHTML = list.map((p) => `
+      <article class="prod-card" onclick="showToast('Viewing: ${p.name.replace(/'/g, '')}')">
+        <div class="prod-img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <button type="button" class="prod-wish-btn" onclick="event.stopPropagation(); this.classList.toggle('liked'); showToast('Updated Shortlist');" aria-label="Shortlist">&#9825;</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-tags">${p.badge}</div>
+          <div class="prod-subtag">${p.subtag}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-price">&#8377;${p.price}</div>
+          <span class="prod-ship-badge">${p.shipText}</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function openCollectionPage(categoryName) {
+    const page = document.getElementById('collectionPageView');
+    if (!page) return;
+
+    const cleanName = (categoryName || 'Collection').replace('Opening ', '').replace('›', '').trim();
+    document.getElementById('colBreadcrumbName').textContent = cleanName;
+    document.getElementById('colPageHeading').textContent = cleanName;
+
+    // Hide homepage sections
+    homeSectionSelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.dataset.prevDisplay = el.style.display || '';
+        el.style.display = 'none';
+      });
+    });
+
+    // Position collection view right above the footer
+    const footer = document.querySelector('.site-footer');
+    if (footer && page.nextElementSibling !== footer) {
+      footer.parentNode.insertBefore(page, footer);
+    }
+
+    page.classList.add('active');
+    renderCollectionProducts(window._collectionProducts);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeCollectionPage() {
+    const page = document.getElementById('collectionPageView');
+    if (page) page.classList.remove('active');
+
+    homeSectionSelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.style.display = el.dataset.prevDisplay || '';
+      });
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setColGrid(cols, btn) {
+    const grid = document.getElementById('colProductGrid');
+    grid.classList.remove('cols-2', 'cols-3');
+    if (cols === 2) grid.classList.add('cols-2');
+    if (cols === 3) grid.classList.add('cols-3');
+
+    document.querySelectorAll('.col-grid-btn').forEach((b) => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function sortCollectionProducts(mode) {
+    const sorted = [...window._collectionProducts];
+    if (mode === 'low') sorted.sort((a, b) => a.price - b.price);
+    if (mode === 'high') sorted.sort((a, b) => b.price - a.price);
+    renderCollectionProducts(sorted);
+  }
+
+  // Handle local image upload to test automatic aspect ratio (1x1, 4x5, etc.)
+  document.getElementById('demoProdFileInput').addEventListener('change', function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const nextNum = window._collectionProducts.length + 1;
+      window._collectionProducts.unshift({
+        id: Date.now(),
+        name: 'Uploaded Ethnic Outfit #' + nextNum,
+        price: 6490,
+        badge: 'New Upload',
+        subtag: 'Auto Ratio Fit',
+        shipText: 'Ships in 2 working day(s)',
+        img: ev.target.result
+      });
+      renderCollectionProducts(window._collectionProducts);
+      showToast('Added uploaded product image');
+    };
+    reader.readAsDataURL(file);
+    this.value = '';
+  });
+
+  // Connect nav links, mega menu, mobile drawer, category strip & homepage cards to open this page
+  (function wireCategoryLinks() {
+    // Desktop nav links
+    document.querySelectorAll('#desktopNavBar a').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCollectionPage(a.textContent.trim());
+      });
+    });
+
+    // Desktop mega menu links
+    document.querySelectorAll('#weddingMegaMenu a').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('weddingMegaMenu').classList.remove('open');
+        openCollectionPage(a.textContent.trim());
+      });
+    });
+
+    // Mobile category strip items
+    document.querySelectorAll('.mob-cat-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const label = item.querySelector('span')?.textContent.trim() || 'Collection';
+        openCollectionPage(label);
+      });
+    });
+
+    // Mobile accordion subcategory links
+    document.addEventListener('click', (e) => {
+      const subLink = e.target.closest('.mob-sub-menu a');
+      if (subLink) {
+        e.preventDefault();
+        openCollectionPage(subLink.textContent.trim());
+      }
+    });
+
+    // Clicking the brand logo goes back to homepage
+    document.querySelectorAll('.logo, .mob-logo').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeCollectionPage();
+      });
+    });
+  })();
+</script>
+<!-- CLICK LOGO TO GO BACK TO HOME PAGE (Paste right above </body>) -->
+<script>
+  document.querySelectorAll('.logo, .mob-logo').forEach((logoEl) => {
+    logoEl.style.cursor = 'pointer';
+    logoEl.onclick = function (e) {
+      e.preventDefault();
+      if (typeof closeCollectionPage === 'function') {
+        closeCollectionPage();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+</script>
+<!-- BROWSER BACK / FORWARD HISTORY SUPPORT FOR HOME & CATEGORY PAGES (Paste right above </body>) -->
+<script>
+  (function enableBrowserHistoryNavigation() {
+    // Save original functions
+    const originalOpen = window.openCollectionPage;
+    const originalClose = window.closeCollectionPage;
+
+    // Set initial history state for Home page
+    if (!history.state) {
+      history.replaceState({ page: 'home' }, '', '#home');
+    }
+
+    // Wrap openCollectionPage to push a new browser history entry
+    if (typeof originalOpen === 'function') {
+      window.openCollectionPage = function (categoryName, skipHistory) {
+        originalOpen(categoryName);
+        if (!skipHistory) {
+          const slug = encodeURIComponent(
+            (categoryName || 'collection').toLowerCase().trim().replace(/\s+/g, '-')
+          );
+          history.pushState(
+            { page: 'collection', category: categoryName },
+            '',
+            '#' + slug
+          );
+        }
+      };
+    }
+
+    // Wrap closeCollectionPage to push Home state into history
+    if (typeof originalClose === 'function') {
+      window.closeCollectionPage = function (skipHistory) {
+        originalClose();
+        if (!skipHistory) {
+          history.pushState({ page: 'home' }, '', '#home');
+        }
+      };
+    }
+
+    // Handle Chrome Back (<-) and Forward (->) button clicks
+    window.addEventListener('popstate', function (event) {
+      const state = event.state;
+      if (state && state.page === 'collection' && state.category) {
+        if (typeof originalOpen === 'function') {
+          originalOpen(state.category);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      } else {
+        if (typeof originalClose === 'function') {
+          originalClose();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+    });
+  })();
+</script>
+<!-- FULL CUSTOMIZABLE PDP + LIGHTBOX ZOOM + MULTI-COLOR + WEIGHT (KG/G) + MULTI-CATEGORY + SIGN-IN GATED REVIEWS (Replace previous PDP block) -->
+<style>
+  :root {
+    --brand-red: #d32f2f;
+    --brand-red-dark: #b71c1c;
+    --buy-dark: #1a1a1a;
+    --buy-dark-hover: #333333;
+  }
+
+  /* ================= COMPACT PRODUCT DETAIL PAGE ================= */
+  #productDetailView {
+    display: none;
+    width: 100%;
+    padding: 18px 10.5% 56px;
+    background: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    color: #222222;
+    min-height: 75vh;
+  }
+  #productDetailView.active { display: block; }
+
+  .pdp-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: #666666;
+    margin-bottom: 18px;
+  }
+  .pdp-breadcrumb a { color: #333333; cursor: pointer; }
+  .pdp-breadcrumb a:hover { color: var(--brand-red); }
+
+  .pdp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* Left Gallery */
+  .pdp-gallery {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    position: sticky;
+    top: 155px;
+  }
+  .pdp-thumbs { display: flex; flex-direction: column; gap: 8px; }
+  .pdp-thumb {
+    width: 64px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1.5px solid #e5e5e5;
+    cursor: pointer;
+    background: #f6f4f3;
+    line-height: 0;
+  }
+  .pdp-thumb.active { border-color: var(--brand-red); }
+  .pdp-thumb img { width: 100%; height: auto; display: block; }
+
+  .pdp-main-img-box {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f6f4f3;
+    line-height: 0;
+    cursor: zoom-in;
+  }
+  .pdp-main-img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.25s ease-out;
+    transform-origin: center center;
+  }
+  /* Hover zoom strictly on Desktop only */
+  @media (min-width: 769px) {
+    .pdp-main-img-box:hover img {
+      transform: scale(1.75);
+    }
+  }
+
+  .pdp-discount-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--brand-red);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 20px;
+    line-height: 1.2;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Meta, Brand, SKU, Stock */
+  .pdp-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 11.5px;
+    color: #666666;
+    margin-bottom: 6px;
+  }
+  .pdp-brand-pill {
+    background: #f9eef1;
+    color: var(--brand-red);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .pdp-stock-badge { font-size: 11px; color: #2e7d32; font-weight: 500; }
+
+  .pdp-title {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+
+  /* Specifications inline below title */
+  .pdp-spec-inline-block {
+    margin: 6px 0 14px;
+    padding: 8px 0 10px;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .pdp-spec-title-sm {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #444444;
+    margin-bottom: 6px;
+  }
+  .pdp-spec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .pdp-spec-table td { padding: 3px 0; color: #333333; }
+  .pdp-spec-table td:first-child { width: 34%; color: #777777; }
+
+  .pdp-rating-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .pdp-stars { color: #f59e0b; letter-spacing: 1px; font-size: 13px; }
+
+  .pdp-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .pdp-price { font-size: 21px; font-weight: 600; color: #111111; }
+  .pdp-mrp { font-size: 13.5px; color: #888888; text-decoration: line-through; }
+
+  .pdp-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333333;
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pdp-label span.val { color: #666666; font-weight: 400; }
+
+  /* Color Swatches with Bottom Caption & Hover Tooltip Above */
+  .pdp-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .pdp-color-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .pdp-color-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #ffffff;
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 10;
+  }
+  .pdp-color-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 4px;
+    border-style: solid;
+    border-color: #1a1a1a transparent transparent transparent;
+  }
+  .pdp-color-item:hover .pdp-color-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-2px);
+  }
+  .pdp-color-swatch {
+    width: 54px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1.5px solid #e0e0e0;
+    line-height: 0;
+    background: #f6f4f3;
+  }
+  .pdp-color-item.active .pdp-color-swatch { border-color: var(--brand-red); }
+  .pdp-color-swatch img { width: 100%; height: auto; display: block; }
+  .pdp-color-caption {
+    font-size: 10.5px;
+    color: #444444;
+    text-align: center;
+    max-width: 64px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Stitching options WITHOUT container boxes */
+  .pdp-stitch-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 24px;
+    padding: 2px 0;
+  }
+  .pdp-stitch-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #333333;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pdp-stitch-option input[type="radio"] {
+    accent-color: var(--brand-red);
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .pdp-stitch-option .addon-price { font-size: 11.5px; color: #666666; }
+  .pdp-stitch-option.active { color: var(--brand-red); font-weight: 500; }
+
+  .pdp-sizes { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pdp-size-btn {
+    min-width: 40px;
+    height: 34px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    background: #ffffff;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .pdp-size-btn.active {
+    border-color: var(--brand-red);
+    background: var(--brand-red);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .pdp-addons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 14px;
+  }
+  .pdp-addon-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .pdp-addon-item input { accent-color: var(--brand-red); }
+
+  /* Quantity Selector & Subtotal */
+  .pdp-qty-block { margin: 16px 0 8px; }
+  .pdp-qty-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-top: 4px;
+  }
+  .pdp-qty-btn {
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    border: none;
+    font-size: 16px;
+    color: #333333;
+    cursor: pointer;
+  }
+  .pdp-qty-btn:hover { background: #f5f5f5; }
+  .pdp-qty-input {
+    width: 44px;
+    height: 36px;
+    border: none;
+    border-left: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+  }
+  .pdp-subtotal-line { font-size: 12.5px; color: #333333; margin-top: 10px; }
+  .pdp-subtotal-line strong { font-weight: 600; color: #111111; }
+
+  /* Compact Add to Cart & Buy Now Buttons */
+  .pdp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 20px;
+    max-width: 340px;
+    width: 100%;
+  }
+  .pdp-add-cart-btn {
+    width: 100%;
+    background: var(--brand-red);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .pdp-add-cart-btn:hover { background: var(--brand-red-dark); }
+  .pdp-buy-now-btn {
+    width: 100%;
+    background: var(--buy-dark);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .pdp-buy-now-btn:hover { background: var(--buy-dark-hover); }
+
+  .pdp-section-block {
+    border-top: 1px solid #eeeeee;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  .pdp-section-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .pdp-desc-text { font-size: 12.5px; line-height: 1.65; color: #444444; }
+  .pdp-tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pdp-tag {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    background: #f5f5f5;
+    border-radius: 14px;
+    color: #555555;
+  }
+
+  /* ================= FULLSCREEN IMAGE LIGHTBOX WITH ZOOM ================= */
+  .img-lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 11000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .img-lightbox-overlay.open { display: flex; }
+  .img-lightbox-frame {
+    position: relative;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 4px;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .img-lightbox-viewport {
+    max-width: calc(92vw - 24px);
+    max-height: calc(90vh - 24px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+  }
+  .img-lightbox-viewport.zoomed { cursor: zoom-out; }
+  .img-lightbox-viewport img {
+    max-width: 100%;
+    max-height: calc(90vh - 24px);
+    width: auto;
+    height: auto;
+    display: block;
+    transition: transform 0.25s ease;
+    transform-origin: center center;
+  }
+  .img-lightbox-viewport.zoomed img { transform: scale(2); }
+  .img-lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .img-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.85);
+    color: #ffffff;
+    border: 1.5px solid #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .img-lightbox-nav.prev { left: -16px; }
+  .img-lightbox-nav.next { right: -16px; }
+
+  /* ================= CUSTOMER REVIEWS ================= */
+  .pdp-reviews-section {
+    border-top: 1px solid #e8e8e8;
+    margin-top: 38px;
+    padding-top: 28px;
+  }
+  .pdp-reviews-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pdp-review-signin-note {
+    background: #fff6f6;
+    border: 1px solid #f2cccc;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #b71c1c;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pdp-review-signin-note.show { display: flex; }
+  .pdp-reviews-form {
+    background: #fafafa;
+    border: 1px solid #ececec;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .pdp-reviews-form.open { display: block; }
+  .pdp-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .pdp-reviews-form input,
+  .pdp-reviews-form select,
+  .pdp-reviews-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    background: #ffffff;
+  }
+  .pdp-review-card { border-bottom: 1px solid #f0f0f0; padding: 14px 0; }
+  .pdp-review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pdp-reviewer-name { font-size: 12.5px; font-weight: 600; color: #222222; }
+  .pdp-review-meta-right { display: flex; align-items: center; gap: 12px; }
+  .pdp-review-date { font-size: 10.5px; color: #888888; }
+  .pdp-review-delete-btn {
+    background: none;
+    border: 1px solid #e0b4b4;
+    color: var(--brand-red);
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .pdp-review-delete-btn:hover { background: var(--brand-red); color: #ffffff; }
+  .pdp-review-text { font-size: 12px; color: #444444; line-height: 1.55; margin-top: 4px; }
+  .pdp-review-img-wrap { margin-top: 8px; }
+  .pdp-review-img-wrap img {
+    max-width: 120px;
+    max-height: 120px;
+    border-radius: 6px;
+    border: 1px solid #e5e5e5;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+  }
+
+  /* ================= ADMIN PRODUCT UPLOADER MODAL ================= */
+  .admin-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 10050;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .admin-overlay.open { display: flex; }
+  .admin-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 22px 24px;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+  .admin-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .admin-head h3 { font-size: 17px; font-weight: 600; color: #111111; }
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+  }
+  .admin-field { display: flex; flex-direction: column; gap: 4px; }
+  .admin-field.full { grid-column: 1 / -1; }
+  .admin-field label { font-size: 11px; font-weight: 500; color: #444444; }
+  .admin-field input,
+  .admin-field select,
+  .admin-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+  }
+  .admin-toggles-box,
+  .admin-menu-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 10px 12px;
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 11.5px;
+  }
+  .admin-toggles-box label,
+  .admin-menu-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 400;
+  }
+  .admin-color-rows { display: flex; flex-direction: column; gap: 8px; }
+  .admin-color-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .admin-weight-row {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 8px;
+  }
+  .admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #eeeeee;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    #productDetailView { padding: 16px 4% 40px; }
+    .pdp-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; }
+  }
+  @media (max-width: 768px) {
+    #productDetailView { padding: 12px 14px 40px; }
+    .pdp-grid { grid-template-columns: 1fr; gap: 18px; }
+    .pdp-gallery { position: static; grid-template-columns: 1fr; }
+    .pdp-thumbs { order: 2; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+    .pdp-thumb { flex: 0 0 60px; width: 60px; }
+    .pdp-stitch-list { gap: 12px 16px; }
+    .pdp-form-row, .admin-grid { grid-template-columns: 1fr; }
+    .admin-color-row { grid-template-columns: 1fr; }
+    .pdp-actions { max-width: 100%; }
+  }
+</style>
+
+<!-- Compact Product Detail Page Container -->
+<main id="productDetailView">
+  <div class="pdp-breadcrumb">
+    <div>
+      <a onclick="goHomeFromPdp()">Home</a> &rsaquo;
+      <a onclick="backToCollectionFromPdp()" id="pdpCatLink">Wedding</a> &rsaquo;
+      <span id="pdpCrumbTitle">Product</span>
+    </div>
+    <button type="button" class="col-back-btn" onclick="backToCollectionFromPdp()">&#8592; Back</button>
+  </div>
+
+  <div class="pdp-grid">
+    <!-- Left: Gallery (Desktop hover zoom + Click lightbox on Desktop & Mobile) -->
+    <div class="pdp-gallery">
+      <div class="pdp-thumbs" id="pdpThumbs"></div>
+      <div class="pdp-main-img-box" id="pdpMainImgBox" title="Click to open full view & zoom">
+        <span class="pdp-discount-badge" id="pdpDiscountBadge">10% OFF</span>
+        <img id="pdpMainImg" src="" alt="Product Image" />
+      </div>
+    </div>
+
+    <!-- Right Details -->
+    <div class="pdp-details">
+      <div class="pdp-meta-row">
+        <span class="pdp-brand-pill" id="pdpBrand">My Store</span>
+        <span>SKU: <strong id="pdpSku">SKU-1001</strong></span>
+        <span class="pdp-stock-badge" id="pdpStock">In Stock</span>
+      </div>
+
+      <h1 class="pdp-title" id="pdpTitle">Product Title</h1>
+
+      <div class="pdp-spec-inline-block" id="pdpSpecWrap">
+        <div class="pdp-spec-title-sm">Specifications</div>
+        <table class="pdp-spec-table" id="pdpSpecTable"></table>
+      </div>
+
+      <div class="pdp-rating-inline" onclick="document.getElementById('pdpReviewsSection').scrollIntoView({behavior:'smooth'})">
+        <span class="pdp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span id="pdpRatingCount">(0 reviews)</span>
+      </div>
+
+      <div class="pdp-price-row">
+        <span class="pdp-price" id="pdpPrice">&#8377;0</span>
+        <span class="pdp-mrp" id="pdpMrp"></span>
+      </div>
+
+      <!-- Optional Color Section -->
+      <div id="pdpColorSection">
+        <div class="pdp-label">More Colors: <span class="val" id="pdpColorName">Primary</span></div>
+        <div class="pdp-colors" id="pdpColors"></div>
+      </div>
+
+      <!-- Optional Stitching Section -->
+      <div id="pdpStitchSection">
+        <div class="pdp-label">Stitching Option:</div>
+        <div class="pdp-stitch-list" id="pdpStitchList"></div>
+      </div>
+
+      <!-- Optional Size Section -->
+      <div id="pdpSizeSection">
+        <div class="pdp-label">Select Size: <span class="val" id="pdpSizeVal">32</span></div>
+        <div class="pdp-sizes" id="pdpSizes"></div>
+      </div>
+
+      <!-- Optional Add-ons Section -->
+      <div id="pdpAddonSection">
+        <div class="pdp-label">Add On's:</div>
+        <div class="pdp-addons-grid" id="pdpAddons"></div>
+      </div>
+
+      <!-- Quantity Selector & Subtotal -->
+      <div class="pdp-qty-block">
+        <div class="pdp-label" style="margin:0 0 6px;">Quantity:</div>
+        <div class="pdp-qty-box">
+          <button type="button" class="pdp-qty-btn" onclick="changePdpQty(-1)">&minus;</button>
+          <input type="text" class="pdp-qty-input" id="pdpQtyInput" value="1" readonly />
+          <button type="button" class="pdp-qty-btn" onclick="changePdpQty(1)">+</button>
+        </div>
+        <div class="pdp-subtotal-line">Subtotal: <strong id="pdpSubtotal">&#8377;0.00</strong></div>
+      </div>
+
+      <!-- Compact Action Buttons -->
+      <div class="pdp-actions">
+        <button type="button" class="pdp-add-cart-btn" id="pdpAddToCartBtn">ADD TO CART</button>
+        <button type="button" class="pdp-buy-now-btn" id="pdpBuyNowBtn">BUY NOW</button>
+      </div>
+
+      <div class="pdp-section-block" id="pdpDescSection">
+        <h3 class="pdp-section-title">Product Description</h3>
+        <p class="pdp-desc-text" id="pdpDescription"></p>
+        <div class="pdp-tags-row" id="pdpTagsRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Reviews Section (Email / Gmail Sign-In Required) -->
+  <section class="pdp-reviews-section" id="pdpReviewsSection">
+    <div class="pdp-reviews-header">
+      <div>
+        <h3 class="pdp-section-title" style="margin-bottom:2px;">Customer Reviews</h3>
+        <span class="pdp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span style="font-size:11.5px;color:#666;" id="pdpReviewSummary">Based on 0 reviews</span>
+      </div>
+      <button type="button" class="col-back-btn" id="writeReviewToggleBtn">Write a Review</button>
+    </div>
+
+    <div class="pdp-review-signin-note" id="revSigninPrompt">
+      <span>Please sign in with your Email / Gmail to post a review.</span>
+      <button type="button" class="col-upload-btn" style="background:var(--brand-red);" onclick="openSignInForReview()">Sign In Now</button>
+    </div>
+
+    <form class="pdp-reviews-form" id="pdpReviewForm">
+      <div class="pdp-form-row">
+        <input type="text" id="revName" placeholder="Your Name" required />
+        <select id="revRating">
+          <option value="5">5 Stars - Excellent</option>
+          <option value="4">4 Stars - Good</option>
+          <option value="3">3 Stars - Average</option>
+          <option value="2">2 Stars - Poor</option>
+          <option value="1">1 Star - Very Poor</option>
+        </select>
+      </div>
+      <textarea id="revComment" rows="3" placeholder="Share your experience..." required></textarea>
+      <div style="margin-top:10px;font-size:11.5px;color:#555555;">
+        <label for="revImageFile"><strong>Upload Review Photo (Optional):</strong></label><br />
+        <input type="file" id="revImageFile" accept="image/*" style="margin-top:4px;max-width:280px;" />
+      </div>
+      <div style="margin-top:10px;text-align:right;">
+        <button type="submit" class="col-upload-btn" style="background:var(--brand-red);">Submit Review</button>
+      </div>
+    </form>
+
+    <div id="pdpReviewsList"></div>
+  </section>
+</main>
+
+<!-- Fullscreen Image Lightbox Modal -->
+<div class="img-lightbox-overlay" id="imgLightboxOverlay">
+  <div class="img-lightbox-frame">
+    <button type="button" class="img-lightbox-close" id="imgLightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="img-lightbox-nav prev" id="imgLightboxPrev" aria-label="Previous">&#8249;</button>
+    <div class="img-lightbox-viewport" id="imgLightboxViewport">
+      <img id="imgLightboxImg" src="" alt="Zoomed Product" />
+    </div>
+    <button type="button" class="img-lightbox-nav next" id="imgLightboxNext" aria-label="Next">&#8250;</button>
+  </div>
+</div>
+
+<!-- Admin Product Uploader Modal (Full Optional Fields, Multi-Color, Multi-Menu & Weight) -->
+<div class="admin-overlay" id="adminProductOverlay">
+  <div class="admin-modal">
+    <div class="admin-head">
+      <h3>Add New Product (Admin)</h3>
+      <button type="button" class="btn-close" style="position:static;" onclick="closeAdminProductModal()">&times;</button>
+    </div>
+
+    <form id="adminProductForm">
+      <div class="admin-grid">
+        <div class="admin-field full">
+          <label>Product Title *</label>
+          <input type="text" id="admTitle" placeholder="e.g. Royal Silk Bridal Set" required />
+        </div>
+
+        <div class="admin-field">
+          <label>Vendor / Shop Name *</label>
+          <input type="text" id="admBrand" placeholder="Enter your shop name" required />
+        </div>
+
+        <div class="admin-field">
+          <label>SKU Number *</label>
+          <input type="text" id="admSku" placeholder="e.g. SKU-204" required />
+        </div>
+
+        <div class="admin-field">
+          <label>Selling Price (&#8377;) *</label>
+          <input type="number" id="admPrice" placeholder="e.g. 2499" required />
+        </div>
+
+        <div class="admin-field">
+          <label>Compare-at MRP (&#8377;)</label>
+          <input type="number" id="admMrp" placeholder="e.g. 3499" />
+        </div>
+
+        <div class="admin-field">
+          <label>Fabric / Material</label>
+          <input type="text" id="admFabric" placeholder="e.g. Silk / Brass / Chinon" />
+        </div>
+
+        <div class="admin-field">
+          <label>Weight (kg / g)</label>
+          <div class="admin-weight-row">
+            <input type="number" step="0.01" id="admWeightVal" placeholder="e.g. 450" />
+            <select id="admWeightUnit">
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label>Availability / Stock</label>
+          <input type="text" id="admStock" value="In Stock" />
+        </div>
+
+        <div class="admin-field">
+          <label>Product Type</label>
+          <input type="text" id="admCategory" placeholder="e.g. Lehenga / Necklace Set" />
+        </div>
+
+        <!-- Multi-Menu / Categories Selection -->
+        <div class="admin-field full">
+          <label>Select Menus / Categories (Check as many as you want)</label>
+          <div class="admin-menu-checks" id="admMenuChecks">
+            <label><input type="checkbox" value="Wedding" checked /> Wedding</label>
+            <label><input type="checkbox" value="Plus-Size" /> Plus-Size</label>
+            <label><input type="checkbox" value="Signature" /> Signature</label>
+            <label><input type="checkbox" value="Lehenga" /> Lehenga</label>
+            <label><input type="checkbox" value="Salwar Kameez" /> Salwar Kameez</label>
+            <label><input type="checkbox" value="Saree" /> Saree</label>
+            <label><input type="checkbox" value="Indowestern Sets" /> Indowestern Sets</label>
+            <label><input type="checkbox" value="Jewellery" /> Jewellery</label>
+            <label><input type="checkbox" value="Men" /> Men</label>
+            <label><input type="checkbox" value="Kids" /> Kids</label>
+            <label><input type="checkbox" value="Discover" /> Discover</label>
+          </div>
+        </div>
+
+        <!-- Toggle Which Sections Appear on This Product Page -->
+        <div class="admin-field full">
+          <label>Show / Hide Options on Product Page</label>
+          <div class="admin-toggles-box">
+            <label><input type="checkbox" id="optShowColors" checked /> Show Color Swatches</label>
+            <label><input type="checkbox" id="optShowStitch" /> Show Stitching Option</label>
+            <label><input type="checkbox" id="optShowSize" /> Show Size Selector</label>
+            <label><input type="checkbox" id="optShowAddons" /> Show Add-Ons</label>
+            <label><input type="checkbox" id="optShowSpecs" checked /> Show Specifications</label>
+            <label><input type="checkbox" id="optShowDesc" checked /> Show Description</label>
+          </div>
+        </div>
+
+        <div class="admin-field full">
+          <label>Sizes (comma separated, used if Size Selector is enabled)</label>
+          <input type="text" id="admSizes" value="32, 34, 36, 38, 40, 42, 44" />
+        </div>
+
+        <div class="admin-field full">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="admTags" placeholder="Wedding, Festive, New Arrival" />
+        </div>
+
+        <!-- Dynamic Multiple Color Swatches -->
+        <div class="admin-field full">
+          <label>Color Variants &amp; Images (Add as many colors as you want) *</label>
+          <div class="admin-color-rows" id="adminColorRows">
+            <div class="admin-color-row">
+              <input type="text" class="adm-color-name" placeholder="Color Name (e.g. Pink)" required />
+              <input type="file" class="adm-color-file" accept="image/*" required />
+              <button type="button" class="col-back-btn" onclick="removeAdminColorRow(this)" style="padding:6px 10px;">&times;</button>
+            </div>
+          </div>
+          <button type="button" class="col-back-btn" style="align-self:flex-start;margin-top:6px;" onclick="addAdminColorRow()">+ Add Another Color</button>
+        </div>
+
+        <div class="admin-field full">
+          <label>Product Description</label>
+          <textarea id="admDesc" rows="3" placeholder="Write detailed product description..."></textarea>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="col-back-btn" onclick="closeAdminProductModal()">Cancel</button>
+        <button type="submit" class="col-upload-btn" style="background:var(--brand-red);padding:8px 18px;">Save &amp; Publish Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function initFullCustomPdpAndAdmin() {
+    window._isAdmin = false; // Set true inside your Admin Panel to delete any review
+    window._storeCart = window._storeCart || [];
+    window._currentSignedInEmail = localStorage.getItem('store_signed_in_email') || '';
+
+    window._pdpState = {
+      product: null,
+      gallery: [],
+      galleryIdx: 0,
+      basePrice: 0,
+      mrpPrice: 0,
+      stitchPrice: 0,
+      stitchLabel: 'Ready To Wear',
+      size: '32',
+      addonsTotal: 0,
+      qty: 1,
+      reviews: [
+        { id: 'rev_1', ownerEmail: 'demo1@example.com', name: 'Ananya S.', rating: 5, date: '18 Dec 2026', text: 'Great finish and looks lovely in person.', img: '' }
+      ]
+    };
+
+    const defaultStitchOptions = [
+      { label: 'Ready To Wear', price: 0 },
+      { label: 'Made To Measure', price: 500 },
+      { label: 'Unstitched Fabric', price: -300 }
+    ];
+    const defaultAddons = [
+      { name: 'Detachable Can-Can', price: 397 },
+      { name: 'Shapewear', price: 977 },
+      { name: 'Matching Earrings', price: 499 },
+      { name: 'Potli / Clutch', price: 699 }
+    ];
+
+    // Capture Sign-In email from the header Sign In modal
+    const origDoSignIn = window.doSignIn;
+    window.doSignIn = function () {
+      const emailInput = document.getElementById('loginEmail');
+      const val = emailInput ? emailInput.value.trim() : '';
+      if (val && val.includes('@')) {
+        window._currentSignedInEmail = val.toLowerCase();
+        localStorage.setItem('store_signed_in_email', window._currentSignedInEmail);
+        const note = document.getElementById('revSigninPrompt');
+        if (note) note.classList.remove('show');
+      }
+      if (typeof origDoSignIn === 'function') origDoSignIn();
+      else if (val) {
+        document.getElementById('signInModal').classList.remove('open');
+        if (typeof showToast === 'function') showToast('Signed in as ' + val);
+      }
+      renderReviews();
+    };
+
+    window.openSignInForReview = function () {
+      const modal = document.getElementById('signInModal');
+      if (modal) modal.classList.add('open');
+    };
+
+    // Desktop-only mouse-follow hover zoom on main PDP image
+    const zoomBox = document.getElementById('pdpMainImgBox');
+    const zoomImg = document.getElementById('pdpMainImg');
+    if (zoomBox && zoomImg) {
+      zoomBox.addEventListener('mousemove', function (e) {
+        if (window.innerWidth <= 768) return;
+        const rect = zoomBox.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        zoomImg.style.transformOrigin = x + '% ' + y + '%';
+      });
+      zoomBox.addEventListener('mouseleave', function () {
+        zoomImg.style.transformOrigin = 'center center';
+      });
+      // Click opens fullscreen Lightbox on both Desktop & Mobile
+      zoomBox.addEventListener('click', function () {
+        openImageLightbox(window._pdpState.galleryIdx || 0);
+      });
+    }
+
+    // Fullscreen Lightbox Controls
+    const lbOverlay = document.getElementById('imgLightboxOverlay');
+    const lbViewport = document.getElementById('imgLightboxViewport');
+    const lbImg = document.getElementById('imgLightboxImg');
+
+    window.openImageLightbox = function (startIdx) {
+      const imgs = window._pdpState.gallery;
+      if (!imgs.length) return;
+      window._pdpState.galleryIdx = Math.max(0, Math.min(startIdx, imgs.length - 1));
+      lbImg.src = imgs[window._pdpState.galleryIdx];
+      lbViewport.classList.remove('zoomed');
+      lbImg.style.transformOrigin = 'center center';
+      lbOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      const showArrows = imgs.length > 1 ? 'flex' : 'none';
+      document.getElementById('imgLightboxPrev').style.display = showArrows;
+      document.getElementById('imgLightboxNext').style.display = showArrows;
+    };
+
+    function closeLightbox() {
+      lbOverlay.classList.remove('open');
+      lbViewport.classList.remove('zoomed');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('imgLightboxClose').addEventListener('click', closeLightbox);
+    lbOverlay.addEventListener('click', function (e) {
+      if (e.target === lbOverlay) closeLightbox();
+    });
+    lbViewport.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const rect = lbViewport.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      lbImg.style.transformOrigin = x + '% ' + y + '%';
+      lbViewport.classList.toggle('zoomed');
+    });
+    lbViewport.addEventListener('mousemove', function (e) {
+      if (!lbViewport.classList.contains('zoomed')) return;
+      const rect = lbViewport.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      lbImg.style.transformOrigin = x + '% ' + y + '%';
+    });
+    document.getElementById('imgLightboxPrev').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const n = window._pdpState.gallery.length;
+      window._pdpState.galleryIdx = (window._pdpState.galleryIdx - 1 + n) % n;
+      lbImg.src = window._pdpState.gallery[window._pdpState.galleryIdx];
+      lbViewport.classList.remove('zoomed');
+    });
+    document.getElementById('imgLightboxNext').addEventListener('click', function (e) {
+      e.stopPropagation();
+      const n = window._pdpState.gallery.length;
+      window._pdpState.galleryIdx = (window._pdpState.galleryIdx + 1) % n;
+      lbImg.src = window._pdpState.gallery[window._pdpState.galleryIdx];
+      lbViewport.classList.remove('zoomed');
+    });
+
+    function getUnitPrice() {
+      const s = window._pdpState;
+      return Math.max(0, s.basePrice + s.stitchPrice + s.addonsTotal);
+    }
+
+    function updatePrice() {
+      const s = window._pdpState;
+      const unitPrice = getUnitPrice();
+      const subtotal = unitPrice * s.qty;
+      const mrp = s.mrpPrice > unitPrice ? s.mrpPrice : Math.round(unitPrice * 1.12);
+
+      document.getElementById('pdpPrice').innerHTML = '&#8377;' + unitPrice.toLocaleString('en-IN');
+      document.getElementById('pdpMrp').innerHTML = '&#8377;' + mrp.toLocaleString('en-IN');
+      document.getElementById('pdpSubtotal').innerHTML = '&#8377;' + subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const pct = Math.max(5, Math.round(((mrp - unitPrice) / mrp) * 100));
+      document.getElementById('pdpDiscountBadge').textContent = pct + '% OFF';
+    }
+
+    window.changePdpQty = function (delta) {
+      const s = window._pdpState;
+      s.qty = Math.max(1, s.qty + delta);
+      document.getElementById('pdpQtyInput').value = s.qty;
+      updatePrice();
+    };
+
+    function renderReviews() {
+      const list = window._pdpState.reviews;
+      document.getElementById('pdpRatingCount').textContent = `(${list.length} reviews)`;
+      document.getElementById('pdpReviewSummary').textContent = `Based on ${list.length} reviews`;
+      const myEmail = (window._currentSignedInEmail || '').toLowerCase();
+
+      document.getElementById('pdpReviewsList').innerHTML = list.map((r) => {
+        const canDelete = (myEmail && r.ownerEmail === myEmail) || window._isAdmin === true;
+        return `
+          <div class="pdp-review-card">
+            <div class="pdp-review-top">
+              <span class="pdp-reviewer-name">${r.name}</span>
+              <div class="pdp-review-meta-right">
+                <span class="pdp-review-date">${r.date}</span>
+                ${canDelete ? `<button type="button" class="pdp-review-delete-btn" onclick="deletePdpReview('${r.id}')">Delete</button>` : ''}
+              </div>
+            </div>
+            <div class="pdp-stars">${'&#9733;'.repeat(r.rating)}${'&#9734;'.repeat(5 - r.rating)}</div>
+            <p class="pdp-review-text">${r.text}</p>
+            ${r.img ? `<div class="pdp-review-img-wrap"><img src="${r.img}" alt="Review photo" onclick="openImageLightboxSingle('${r.img.replace(/'/g, "\\'")}')" /></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openImageLightboxSingle = function (src) {
+      lbImg.src = src;
+      lbViewport.classList.remove('zoomed');
+      document.getElementById('imgLightboxPrev').style.display = 'none';
+      document.getElementById('imgLightboxNext').style.display = 'none';
+      lbOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.deletePdpReview = function (reviewId) {
+      const target = window._pdpState.reviews.find((r) => r.id === reviewId);
+      if (!target) return;
+      const myEmail = (window._currentSignedInEmail || '').toLowerCase();
+      if (target.ownerEmail !== myEmail && !window._isAdmin) return;
+      window._pdpState.reviews = window._pdpState.reviews.filter((r) => r.id !== reviewId);
+      renderReviews();
+      if (typeof showToast === 'function') showToast('Review deleted.');
+    };
+
+    // Require Email / Gmail Sign-In before opening Review form
+    document.getElementById('writeReviewToggleBtn').addEventListener('click', function () {
+      const form = document.getElementById('pdpReviewForm');
+      const note = document.getElementById('revSigninPrompt');
+      if (!window._currentSignedInEmail || !window._currentSignedInEmail.includes('@')) {
+        note.classList.add('show');
+        form.classList.remove('open');
+        openSignInForReview();
+        return;
+      }
+      note.classList.remove('show');
+      form.classList.toggle('open');
+    });
+
+    // Review form submit with optional photo upload
+    document.getElementById('pdpReviewForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!window._currentSignedInEmail || !window._currentSignedInEmail.includes('@')) {
+        openSignInForReview();
+        return;
+      }
+      const nameVal = document.getElementById('revName').value.trim();
+      const ratingVal = Number(document.getElementById('revRating').value);
+      const textVal = document.getElementById('revComment').value.trim();
+      const file = document.getElementById('revImageFile').files[0];
+      const formEl = this;
+
+      function pushReview(imgData) {
+        window._pdpState.reviews.unshift({
+          id: 'rev_' + Date.now(),
+          ownerEmail: window._currentSignedInEmail.toLowerCase(),
+          name: nameVal,
+          rating: ratingVal,
+          date: 'Today',
+          text: textVal,
+          img: imgData || ''
+        });
+        formEl.reset();
+        formEl.classList.remove('open');
+        renderReviews();
+        if (typeof showToast === 'function') showToast('Review posted!');
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => pushReview(ev.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        pushReview('');
+      }
+    });
+
+    window.openProductDetail = function (productObj) {
+      if (!productObj) return;
+      const pdp = document.getElementById('productDetailView');
+      const colPage = document.getElementById('collectionPageView');
+      if (colPage) colPage.classList.remove('active');
+      if (Array.isArray(homeSectionSelectors)) {
+        homeSectionSelectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => { el.style.display = 'none'; });
+        });
+      }
+
+      const footer = document.querySelector('.site-footer');
+      if (footer && pdp.nextElementSibling !== footer) footer.parentNode.insertBefore(pdp, footer);
+
+      const opts = productObj.options || {
+        showColors: true,
+        showStitch: false,
+        showSize: false,
+        showAddons: false,
+        showSpecs: true,
+        showDesc: true
+      };
+
+      const colors = Array.isArray(productObj.colors) && productObj.colors.length
+        ? productObj.colors
+        : [{ name: productObj.color || 'Primary', img: productObj.img }];
+
+      const galleryImgs = colors.map((c) => c.img);
+      const sizes = Array.isArray(productObj.sizes) && productObj.sizes.length ? productObj.sizes : ['32', '34', '36', '38', '40'];
+
+      window._pdpState.product = productObj;
+      window._pdpState.gallery = galleryImgs;
+      window._pdpState.galleryIdx = 0;
+      window._pdpState.basePrice = Number(productObj.price) || 0;
+      window._pdpState.mrpPrice = Number(productObj.mrp) || 0;
+      window._pdpState.stitchPrice = 0;
+      window._pdpState.stitchLabel = defaultStitchOptions[0].label;
+      window._pdpState.size = sizes[0];
+      window._pdpState.addonsTotal = 0;
+      window._pdpState.qty = 1;
+      document.getElementById('pdpQtyInput').value = 1;
+
+      document.getElementById('pdpCrumbTitle').textContent = productObj.name;
+      document.getElementById('pdpTitle').textContent = productObj.name;
+      document.getElementById('pdpBrand').textContent = productObj.brand || 'My Store';
+      document.getElementById('pdpSku').textContent = productObj.sku || ('SKU-' + String(productObj.id || 1).slice(-4));
+      document.getElementById('pdpStock').textContent = productObj.stock || 'In Stock';
+
+      // Main Gallery + Thumbnails
+      document.getElementById('pdpMainImg').src = galleryImgs[0];
+      document.getElementById('pdpThumbs').innerHTML = galleryImgs.map((src, i) => `
+        <div class="pdp-thumb ${i === 0 ? 'active' : ''}" onclick="setPdpGalleryIdx(${i}, this)">
+          <img src="${src}" alt="View ${i + 1}" />
+        </div>
+      `).join('');
+
+      // Toggle Optional Sections
+      document.getElementById('pdpColorSection').style.display = opts.showColors ? 'block' : 'none';
+      document.getElementById('pdpStitchSection').style.display = opts.showStitch ? 'block' : 'none';
+      document.getElementById('pdpSizeSection').style.display = opts.showSize ? 'block' : 'none';
+      document.getElementById('pdpAddonSection').style.display = opts.showAddons ? 'block' : 'none';
+      document.getElementById('pdpSpecWrap').style.display = opts.showSpecs ? 'block' : 'none';
+      document.getElementById('pdpDescSection').style.display = opts.showDesc ? 'block' : 'none';
+
+      // Multiple Color Swatches with bottom name + hover tooltip above
+      document.getElementById('pdpColorName').textContent = colors[0].name;
+      document.getElementById('pdpColors').innerHTML = colors.map((c, i) => `
+        <div class="pdp-color-item ${i === 0 ? 'active' : ''}" title="${c.name}" onclick="selectPdpColorItem(${i}, '${c.name.replace(/'/g, "\\'")}', '${c.img.replace(/'/g, "\\'")}', this)">
+          <span class="pdp-color-tooltip">${c.name}</span>
+          <div class="pdp-color-swatch"><img src="${c.img}" alt="${c.name}" /></div>
+          <span class="pdp-color-caption">${c.name}</span>
+        </div>
+      `).join('');
+
+      // Stitching radio options
+      document.getElementById('pdpStitchList').innerHTML = defaultStitchOptions.map((o, i) => `
+        <label class="pdp-stitch-option ${i === 0 ? 'active' : ''}">
+          <input type="radio" name="pdpStitchRadio" ${i === 0 ? 'checked' : ''} onchange="selectStitch(${o.price}, '${o.label}', this)" />
+          <span>${o.label}</span>
+          <span class="addon-price">(${o.price >= 0 ? '+₹' + o.price : '-₹' + Math.abs(o.price)})</span>
+        </label>
+      `).join('');
+
+      // Size Chips
+      document.getElementById('pdpSizeVal').textContent = sizes[0];
+      document.getElementById('pdpSizes').innerHTML = sizes.map((sz, i) => `
+        <button type="button" class="pdp-size-btn ${i === 0 ? 'active' : ''}" onclick="selectSize('${sz}', this)">${sz}</button>
+      `).join('');
+
+      // Add-ons
+      document.getElementById('pdpAddons').innerHTML = defaultAddons.map((ad) => `
+        <label class="pdp-addon-item">
+          <input type="checkbox" onchange="toggleAddon(${ad.price}, this.checked)" />
+          <span>${ad.name} <strong>+&#8377;${ad.price}</strong></span>
+        </label>
+      `).join('');
+
+      // Specifications (includes Menus, Fabric, Weight kg/g)
+      const specs = {
+        'Vendor': productObj.brand || 'My Store',
+        'Product Type': productObj.category || 'Ethnic Wear',
+        'Menus': Array.isArray(productObj.menus) ? productObj.menus.join(', ') : (productObj.menus || 'Wedding'),
+        'Fabric': productObj.fabric || 'N/A',
+        'Weight': productObj.weight || 'N/A',
+        'Availability': productObj.stock || 'In Stock'
+      };
+      document.getElementById('pdpSpecTable').innerHTML = Object.entries(specs)
+        .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+      document.getElementById('pdpDescription').textContent = productObj.description || '';
+      const tags = Array.isArray(productObj.tags) ? productObj.tags : [];
+      document.getElementById('pdpTagsRow').innerHTML = tags.map((t) => `<span class="pdp-tag">#${t.trim()}</span>`).join('');
+
+      updatePrice();
+      renderReviews();
+      pdp.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.setPdpGalleryIdx = function (idx, el) {
+      window._pdpState.galleryIdx = idx;
+      document.getElementById('pdpMainImg').src = window._pdpState.gallery[idx];
+      document.querySelectorAll('.pdp-thumb').forEach((t) => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+    };
+    window.selectPdpColorItem = function (idx, name, img, el) {
+      window._pdpState.galleryIdx = idx;
+      document.getElementById('pdpColorName').textContent = name;
+      document.getElementById('pdpMainImg').src = img;
+      document.querySelectorAll('.pdp-color-item').forEach((c) => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.pdp-thumb').forEach((t, ti) => t.classList.toggle('active', ti === idx));
+    };
+    window.selectStitch = function (p, label, inputEl) {
+      window._pdpState.stitchPrice = p;
+      window._pdpState.stitchLabel = label;
+      document.querySelectorAll('.pdp-stitch-option').forEach((opt) => opt.classList.remove('active'));
+      if (inputEl && inputEl.closest('.pdp-stitch-option')) inputEl.closest('.pdp-stitch-option').classList.add('active');
+      updatePrice();
+    };
+    window.selectSize = function (sz, el) {
+      window._pdpState.size = sz;
+      document.getElementById('pdpSizeVal').textContent = sz;
+      document.querySelectorAll('.pdp-size-btn').forEach((b) => b.classList.remove('active'));
+      el.classList.add('active');
+    };
+    window.toggleAddon = function (p, checked) {
+      window._pdpState.addonsTotal += checked ? p : -p;
+      updatePrice();
+    };
+    window.backToCollectionFromPdp = function () {
+      document.getElementById('productDetailView').classList.remove('active');
+      if (typeof openCollectionPage === 'function') openCollectionPage(document.getElementById('pdpCatLink').textContent || 'Wedding');
+    };
+    window.goHomeFromPdp = function () {
+      document.getElementById('productDetailView').classList.remove('active');
+      if (typeof closeCollectionPage === 'function') closeCollectionPage();
+    };
+
+    // Add to Cart & Buy Now
+    function addToCartInternal(openCart) {
+      const s = window._pdpState;
+      if (!s.product) return;
+      const total = getUnitPrice() * s.qty;
+      window._storeCart.push({ name: s.product.name, sku: document.getElementById('pdpSku').textContent, qty: s.qty, price: total, img: s.product.img });
+      const count = window._storeCart.reduce((a, b) => a + (b.qty || 1), 0);
+      const db = document.getElementById('cartCount');
+      const mb = document.querySelector('.mob-cart-badge');
+      if (db) db.textContent = count;
+      if (mb) mb.textContent = count;
+      if (openCart && typeof openDrawer === 'function') openDrawer('Cart');
+      if (typeof showToast === 'function') showToast('Added to Cart!');
+    }
+    document.getElementById('pdpAddToCartBtn').addEventListener('click', () => addToCartInternal(true));
+    document.getElementById('pdpBuyNowBtn').addEventListener('click', () => addToCartInternal(false));
+
+    // Admin Modal Dynamic Color Rows
+    window.addAdminColorRow = function () {
+      const row = document.createElement('div');
+      row.className = 'admin-color-row';
+      row.innerHTML = `
+        <input type="text" class="adm-color-name" placeholder="Color Name (e.g. Green)" required />
+        <input type="file" class="adm-color-file" accept="image/*" required />
+        <button type="button" class="col-back-btn" onclick="removeAdminColorRow(this)" style="padding:6px 10px;">&times;</button>
+      `;
+      document.getElementById('adminColorRows').appendChild(row);
+    };
+    window.removeAdminColorRow = function (btn) {
+      const rows = document.querySelectorAll('#adminColorRows .admin-color-row');
+      if (rows.length > 1) btn.closest('.admin-color-row').remove();
+    };
+
+    window.openAdminProductModal = function () {
+      document.getElementById('adminProductOverlay').classList.add('open');
+    };
+    window.closeAdminProductModal = function () {
+      document.getElementById('adminProductOverlay').classList.remove('open');
+    };
+
+    const uploadBar = document.querySelector('.col-upload-bar');
+    if (uploadBar) {
+      uploadBar.innerHTML = `
+        <span>Add customizable product with multi-color images, weight (kg/g), menus &amp; optional fields:</span>
+        <button type="button" class="col-upload-btn" style="background:var(--brand-red);" onclick="openAdminProductModal()">+ Add Product (Admin)</button>
+      `;
+    }
+
+    // Save Admin Product with Multiple Colors, Weight & Menus
+    document.getElementById('adminProductForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const colorRows = Array.from(document.querySelectorAll('#adminColorRows .admin-color-row'));
+      const reads = colorRows.map((row) => new Promise((resolve) => {
+        const name = row.querySelector('.adm-color-name').value.trim() || 'Color';
+        const file = row.querySelector('.adm-color-file').files[0];
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve({ name, img: ev.target.result });
+        reader.readAsDataURL(file);
+      }));
+
+      Promise.all(reads).then((colors) => {
+        const validColors = colors.filter(Boolean);
+        if (!validColors.length) return;
+
+        const menus = Array.from(document.querySelectorAll('#admMenuChecks input:checked')).map((c) => c.value);
+        const weightVal = document.getElementById('admWeightVal').value.trim();
+        const weightUnit = document.getElementById('admWeightUnit').value;
+
+        const newProd = {
+          id: Date.now(),
+          name: document.getElementById('admTitle').value.trim(),
+          brand: document.getElementById('admBrand').value.trim(),
+          sku: document.getElementById('admSku').value.trim(),
+          price: Number(document.getElementById('admPrice').value) || 0,
+          mrp: Number(document.getElementById('admMrp').value) || 0,
+          category: document.getElementById('admCategory').value.trim() || 'Ethnic Wear',
+          fabric: document.getElementById('admFabric').value.trim() || 'Silk Blend',
+          weight: weightVal ? (weightVal + ' ' + weightUnit) : 'N/A',
+          stock: document.getElementById('admStock').value.trim() || 'In Stock',
+          menus: menus.length ? menus : ['Wedding'],
+          colors: validColors,
+          color: validColors[0].name,
+          img: validColors[0].img,
+          sizes: document.getElementById('admSizes').value.split(',').map((x) => x.trim()).filter(Boolean),
+          tags: document.getElementById('admTags').value.split(',').map((x) => x.trim()).filter(Boolean),
+          description: document.getElementById('admDesc').value.trim(),
+          badge: 'New Arrival',
+          subtag: document.getElementById('admBrand').value.trim(),
+          shipText: 'Ships in 2 working day(s)',
+          options: {
+            showColors: document.getElementById('optShowColors').checked,
+            showStitch: document.getElementById('optShowStitch').checked,
+            showSize: document.getElementById('optShowSize').checked,
+            showAddons: document.getElementById('optShowAddons').checked,
+            showSpecs: document.getElementById('optShowSpecs').checked,
+            showDesc: document.getElementById('optShowDesc').checked
+          }
+        };
+
+        window._collectionProducts = window._collectionProducts || [];
+        window._collectionProducts.unshift(newProd);
+        if (typeof renderCollectionProducts === 'function') renderCollectionProducts(window._collectionProducts);
+        closeAdminProductModal();
+        document.getElementById('adminProductForm').reset();
+        if (typeof showToast === 'function') showToast('Product published!');
+      });
+    });
+
+    const origRender = window.renderCollectionProducts;
+    window.renderCollectionProducts = function (list) {
+      if (typeof origRender === 'function') origRender(list);
+      document.querySelectorAll('#colProductGrid .prod-card').forEach((card, i) => {
+        if (list[i]) card.onclick = () => openProductDetail(list[i]);
+      });
+    };
+  })();
+</script>
+<!-- FIX: PDP RIGHT-COLUMN WIDTH LIMIT + HIDE PDP ON HOME + STEP-BY-STEP BACK/FORWARD HISTORY (Paste right above </body>) -->
+<style>
+  /* 1. Limit PDP right-column text width (Title & Description stay within the marked line) */
+  @media (min-width: 769px) {
+    .pdp-details {
+      max-width: 460px !important;
+      width: 100% !important;
+    }
+    .pdp-title,
+    .pdp-desc-text,
+    .pdp-spec-inline-block {
+      max-width: 460px !important;
+      word-wrap: break-word !important;
+    }
+  }
+
+  /* 2. Force PDP to stay hidden when not explicitly active */
+  #productDetailView:not(.active) {
+    display: none !important;
+  }
+</style>
+
+<script>
+  (function fixHistoryAndPdpVisibility() {
+    // Ensure PDP is hidden whenever Home page is shown
+    function showHomeCleanly() {
+      const pdp = document.getElementById('productDetailView');
+      const colPage = document.getElementById('collectionPageView');
+      if (pdp) pdp.classList.remove('active');
+      if (colPage) colPage.classList.remove('active');
+
+      if (Array.isArray(homeSectionSelectors)) {
+        homeSectionSelectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            el.style.display = el.dataset.prevDisplay || '';
+          });
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Wrap closeCollectionPage so Home always hides PDP too
+    const prevCloseCol = window.closeCollectionPage;
+    window.closeCollectionPage = function (skipHistory) {
+      showHomeCleanly();
+      if (typeof prevCloseCol === 'function') prevCloseCol(true);
+      if (!skipHistory) {
+        history.pushState({ page: 'home' }, '', '#home');
+      }
+    };
+
+    // Wrap openCollectionPage to push history step
+    const prevOpenCol = window.openCollectionPage;
+    window.openCollectionPage = function (categoryName, skipHistory) {
+      const pdp = document.getElementById('productDetailView');
+      if (pdp) pdp.classList.remove('active');
+      if (typeof prevOpenCol === 'function') prevOpenCol(categoryName, true);
+      if (!skipHistory) {
+        const slug = encodeURIComponent(
+          (categoryName || 'collection').toLowerCase().trim().replace(/\s+/g, '-')
+        );
+        history.pushState({ page: 'collection', category: categoryName }, '', '#' + slug);
+      }
+    };
+
+    // Wrap openProductDetail to push history step (Product -> Collection -> Home)
+    const prevOpenPdp = window.openProductDetail;
+    window.openProductDetail = function (productObj, skipHistory) {
+      if (typeof prevOpenPdp === 'function') prevOpenPdp(productObj);
+      if (!skipHistory && productObj) {
+        const skuSlug = encodeURIComponent(
+          String(productObj.sku || productObj.id || 'item').toLowerCase().replace(/\s+/g, '-')
+        );
+        history.pushState(
+          { page: 'product', productId: productObj.id, category: document.getElementById('pdpCatLink')?.textContent || 'Wedding' },
+          '',
+          '#product-' + skuSlug
+        );
+      }
+    };
+
+    // Step-by-step Back/Forward navigation on both Desktop and Mobile
+    window.addEventListener('popstate', function (e) {
+      const state = e.state;
+      if (!state || state.page === 'home') {
+        showHomeCleanly();
+      } else if (state.page === 'collection') {
+        const pdp = document.getElementById('productDetailView');
+        if (pdp) pdp.classList.remove('active');
+        if (typeof prevOpenCol === 'function') prevOpenCol(state.category || 'Wedding', true);
+      } else if (state.page === 'product' && Array.isArray(window._collectionProducts)) {
+        const found = window._collectionProducts.find((p) => p.id === state.productId);
+        if (found && typeof prevOpenPdp === 'function') {
+          prevOpenPdp(found);
+        } else {
+          showHomeCleanly();
+        }
+      }
+    });
+
+    // On initial page load: if URL is #home or empty, guarantee PDP is hidden
+    window.addEventListener('load', function () {
+      const h = (location.hash || '').toLowerCase();
+      if (!h || h === '#home') {
+        showHomeCleanly();
+        history.replaceState({ page: 'home' }, '', '#home');
+      }
+    });
+
+    // Run immediately on paste
+    const hNow = (location.hash || '').toLowerCase();
+    if (!hNow || hNow === '#home') showHomeCleanly();
+  })();
+</script>
+<!-- ENABLE MULTIPLE IMAGE SELECTION AT ONCE (Paste right above </body>) -->
+<script>
+  (function enableMultipleImageSelection() {
+    // Enable multiple file selection on all color & review image inputs
+    function applyMultipleAttr() {
+      document.querySelectorAll('.adm-color-file, #revImageFile, #admImageFile').forEach((inp) => {
+        inp.setAttribute('multiple', 'multiple');
+      });
+    }
+    applyMultipleAttr();
+
+    // Also apply when a new color row is added in the Admin modal
+    const origAddRow = window.addAdminColorRow;
+    if (typeof origAddRow === 'function') {
+      window.addAdminColorRow = function () {
+        origAddRow();
+        applyMultipleAttr();
+      };
+    }
+
+    // Override Admin form submit to read ALL selected files from each input
+    const admForm = document.getElementById('adminProductForm');
+    if (!admForm) return;
+
+    const newForm = admForm.cloneNode(true);
+    admForm.parentNode.replaceChild(newForm, admForm);
+    applyMultipleAttr();
+
+    newForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const colorRows = Array.from(newForm.querySelectorAll('#adminColorRows .admin-color-row'));
+      const fileTasks = [];
+
+      colorRows.forEach((row) => {
+        const baseName = row.querySelector('.adm-color-name')?.value.trim() || 'Color';
+        const files = Array.from(row.querySelector('.adm-color-file')?.files || []);
+        files.forEach((file, idx) => {
+          fileTasks.push(new Promise((resolve) => {
+            const reader = new FileReader();
+            const label = files.length > 1 ? `${baseName} ${idx + 1}` : baseName;
+            reader.onload = (ev) => resolve({ name: label, img: ev.target.result });
+            reader.readAsDataURL(file);
+          }));
+        });
+      });
+
+      Promise.all(fileTasks).then((validColors) => {
+        if (!validColors.length) return;
+
+        const menus = Array.from(newForm.querySelectorAll('#admMenuChecks input:checked')).map((c) => c.value);
+        const weightVal = newForm.querySelector('#admWeightVal')?.value.trim() || '';
+        const weightUnit = newForm.querySelector('#admWeightUnit')?.value || 'g';
+
+        const newProd = {
+          id: Date.now(),
+          name: newForm.querySelector('#admTitle').value.trim(),
+          brand: newForm.querySelector('#admBrand').value.trim(),
+          sku: newForm.querySelector('#admSku').value.trim(),
+          price: Number(newForm.querySelector('#admPrice').value) || 0,
+          mrp: Number(newForm.querySelector('#admMrp').value) || 0,
+          category: newForm.querySelector('#admCategory').value.trim() || 'Ethnic Wear',
+          fabric: newForm.querySelector('#admFabric').value.trim() || 'Silk Blend',
+          weight: weightVal ? (weightVal + ' ' + weightUnit) : 'N/A',
+          stock: newForm.querySelector('#admStock').value.trim() || 'In Stock',
+          menus: menus.length ? menus : ['Wedding'],
+          colors: validColors,
+          color: validColors[0].name,
+          img: validColors[0].img,
+          sizes: newForm.querySelector('#admSizes').value.split(',').map((x) => x.trim()).filter(Boolean),
+          tags: newForm.querySelector('#admTags').value.split(',').map((x) => x.trim()).filter(Boolean),
+          description: newForm.querySelector('#admDesc').value.trim(),
+          badge: 'New Arrival',
+          subtag: newForm.querySelector('#admBrand').value.trim(),
+          shipText: 'Ships in 2 working day(s)',
+          options: {
+            showColors: newForm.querySelector('#optShowColors').checked,
+            showStitch: newForm.querySelector('#optShowStitch').checked,
+            showSize: newForm.querySelector('#optShowSize').checked,
+            showAddons: newForm.querySelector('#optShowAddons').checked,
+            showSpecs: newForm.querySelector('#optShowSpecs').checked,
+            showDesc: newForm.querySelector('#optShowDesc').checked
+          }
+        };
+
+        window._collectionProducts = window._collectionProducts || [];
+        window._collectionProducts.unshift(newProd);
+        if (typeof renderCollectionProducts === 'function') renderCollectionProducts(window._collectionProducts);
+        if (typeof closeAdminProductModal === 'function') closeAdminProductModal();
+        newForm.reset();
+        if (typeof showToast === 'function') showToast(`Product published with ${validColors.length} image(s)!`);
+      });
+    });
+  })();
+</script>
+<!-- ALIGN PRODUCT GALLERY TOP EXACTLY WITH THE RIGHT-COLUMN DETAILS (Paste right above </body>) -->
+<style>
+  @media (min-width: 769px) {
+    .pdp-grid {
+      align-items: start !important;
+    }
+
+    .pdp-gallery {
+      position: relative !important;
+      top: 0 !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      align-self: start !important;
+    }
+
+    .pdp-thumbs,
+    .pdp-main-img-box {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+  }
+</style>
+<!-- LIMIT PDP TITLE & RIGHT-COLUMN WIDTH TO THE MARKED LINE (Paste right above </body>) -->
+<style>
+  @media (min-width: 769px) {
+    .pdp-details {
+      max-width: 490px !important;
+      width: 100% !important;
+    }
+
+    .pdp-title,
+    .pdp-desc-text,
+    .pdp-spec-inline-block {
+      max-width: 490px !important;
+      width: 100% !important;
+      overflow-wrap: break-word !important;
+      word-break: break-word !important;
+    }
+  }
+</style>
+<!-- RESTORE CURRENT PAGE (HOME / COLLECTION / PRODUCT) ON BROWSER REFRESH (Paste right above </body>) -->
+<script>
+  (function restorePageOnRefresh() {
+    function restoreFromHash() {
+      const rawHash = (location.hash || '').trim();
+      const hash = rawHash.toLowerCase();
+
+      // 1. Product Detail Page (e.g., #product-sku-1)
+      if (hash.startsWith('#product-')) {
+        const slug = decodeURIComponent(hash.replace('#product-', ''));
+        const products = window._collectionProducts || [];
+        const match = products.find((p) => {
+          const skuSlug = String(p.sku || '').toLowerCase().trim().replace(/\s+/g, '-');
+          const idSlug = String(p.id || '').toLowerCase().trim().replace(/\s+/g, '-');
+          return skuSlug === slug || idSlug === slug || ('sku-' + idSlug) === slug;
+        });
+
+        if (match && typeof window.openProductDetail === 'function') {
+          window.openProductDetail(match, true);
+          return;
+        }
+      }
+
+      // 2. Collection / Category Page (e.g., #wedding, #salwar-kameez)
+      if (hash && hash !== '#home' && hash !== '#') {
+        const catSlug = decodeURIComponent(hash.replace(/^#/, ''));
+        const catName = catSlug
+          .split('-')
+          .map((w) => w ? w.charAt(0).toUpperCase() + w.slice(1) : '')
+          .join(' ');
+
+        if (typeof window.openCollectionPage === 'function') {
+          window.openCollectionPage(catName, true);
+          return;
+        }
+      }
+
+      // 3. Default: Home Page
+      if (typeof window.closeCollectionPage === 'function') {
+        window.closeCollectionPage(true);
+      }
+    }
+
+    // Run after all scripts & DOM are ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(restoreFromHash, 50));
+    } else {
+      setTimeout(restoreFromHash, 50);
+    }
+  })();
+</script>
+<!-- FIX: RESTORE ORIGINAL HOME PAGE SECTIONS ON LOGO CLICK & #home (Paste right above </body>) -->
+<script>
+  (function fixHomePageGlitch() {
+    const allHomeSelectors = [
+      '.mob-cat-strip',
+      '.hero-wrapper',
+      '.story-strip-wrapper',
+      '.feature-strip',
+      '.wedding-outfits-section',
+      '.bento-section',
+      '.shaadi-essentials-wrap',
+      '.festive-highlights-wrap',
+      '.pre-wedding-wrap',
+      '.themes-wrap',
+      '.service-features-wrap',
+      '.seo-wrap'
+    ];
+
+    function forceShowOriginalHome() {
+      const colPage = document.getElementById('collectionPageView');
+      const pdp = document.getElementById('productDetailView');
+      if (colPage) colPage.classList.remove('active');
+      if (pdp) pdp.classList.remove('active');
+
+      // Remove inline display:none from every homepage section so original CSS takes over
+      allHomeSelectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          el.style.removeProperty('display');
+          delete el.dataset.prevDisplay;
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Override closeCollectionPage cleanly
+    window.closeCollectionPage = function (skipHistory) {
+      forceShowOriginalHome();
+      if (!skipHistory) {
+        history.pushState({ page: 'home' }, '', '#home');
+      }
+    };
+
+    // Wire both Desktop & Mobile logos to restore the full original Home page
+    document.querySelectorAll('.logo, .mob-logo').forEach((logoEl) => {
+      logoEl.style.cursor = 'pointer';
+      logoEl.onclick = function (e) {
+        e.preventDefault();
+        window.closeCollectionPage(false);
+      };
+    });
+
+    // Ensure original Home page shows on #home load / refresh / back
+    const currentHash = (location.hash || '').toLowerCase();
+    if (!currentHash || currentHash === '#home' || currentHash === '#') {
+      forceShowOriginalHome();
+    }
+    window.addEventListener('popstate', function (e) {
+      const h = (location.hash || '').toLowerCase();
+      if (!e.state || e.state.page === 'home' || !h || h === '#home') {
+        forceShowOriginalHome();
+      }
+    });
+  })();
+</script>
+<!-- ADMIN PANEL (#admin) WITH 2-STEP DEMO OTP + CTRL+U / RIGHT-CLICK BLOCKER (Paste right above </body>) -->
+<style>
+  /* Full-screen Admin Auth & Dashboard */
+  #adminFullOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #f4f5f7;
+    z-index: 20000;
+    font-family: 'Poppins', sans-serif;
+    overflow-y: auto;
+    color: #222222;
+  }
+  #adminFullOverlay.open { display: block; }
+
+  /* Login Card */
+  .adm-auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .adm-auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    padding: 28px 26px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eaeaea;
+  }
+  .adm-auth-card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #111111;
+  }
+  .adm-owner-badge {
+    display: inline-block;
+    background: #fff1f2;
+    color: #d32f2f;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .adm-auth-card label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #444444;
+    margin-bottom: 4px;
+  }
+  .adm-auth-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-Pehle ek zaroori technical baat samajh lein:
+
+1. **Local file (`file:///C:/...`) mein `/admin` vs `#admin`:** Abhi aapki website seedha laptop ke folder se (`file:///.../apnexa%20cb%2020.html`) khul rahi hai. Local HTML file mein URL ke aage `#/admin` likhne par hi admin panel khul sakta hai (jab aap isse live domain par host karenge tab `/admin` kaam karega).
+2. **Real Email/SMS OTP & Password Security:** Ek single client-side HTML file mein **real email OTP** ya **real SMS OTP** nahi bhej sakte — uske liye backend server (jaise Firebase Auth, Supabase, ya Node.js + Nodemailer/Twilio) chahiye. Is code mein maine **2-Step OTP Flow** (Step 1: Email + Password → Step 2: Email OTP → Step 3: Mobile OTP `9173402675`) build kar diya hai jismein OTP screen par demo toast mein aayega taaki aap poora flow test kar sakein.
+3. **`Ctrl + U` block karna:** Is code mein `Ctrl + U`, `F12`, `Ctrl + Shift + I`, aur Right Click disable kar diya hai, **lekin dhyaan rakhein**: koi bhi browser-side JavaScript kisi ko 100% source code dekhne se nahi rok sakta — isliye live website par apna **asli password kabhi HTML file ke andar na rakhein**.
+
+---
+
+### Password kahan paste karna hai?
+Neeche diye gaye code mein `ADMIN_CONFIG` section ke andar **`password: 'APNA_PASSWORD_YAHAN_DALEN'`** likha hai — bas uski jagah apna password likh dein.
+
+Is poore code ko apni file mein **`</body>`** tag ke bilkul upar paste karein aur **`Ctrl + S`** dabakar refresh karein. Ab URL ke last mein **`#/admin`** likhein (ya `Alt + A` dabayein) to naya Admin Tab/Panel open hoga:
+
+```html
+<!-- ADMIN PANEL (#/admin) WITH PREM KUMAR 2-STEP SIGN-IN (EMAIL + PASSWORD + EMAIL OTP + MOBILE OTP) & CTRL+U PROTECTION (Paste right above </body>) -->
+<style>
+  /* Fullscreen Admin Panel & Login Gate */
+  #adminGateOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #141414;
+    z-index: 20000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: 'Poppins', sans-serif;
+  }
+  #adminGateOverlay.open { display: flex; }
+
+  .adm-login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    padding: 28px 26px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    position: relative;
+  }
+  .adm-login-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #777777;
+    cursor: pointer;
+  }
+  .adm-login-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #d32f2f;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .adm-login-card h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 2px;
+  }
+  .adm-login-sub {
+    font-size: 11.5px;
+    color: #777777;
+    margin-bottom: 18px;
+  }
+  .adm-step-box { display: none; text-align: left; }
+  .adm-step-box.active { display: block; }
+  .adm-step-box label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #444444;
+    margin: 10px 0 4px;
+  }
+  .adm-step-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .adm-step-box input:focus { border-color: #d32f2f; }
+  .adm-login-btn {
+    width: 100%;
+    margin-top: 16px;
+    background: #d32f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .adm-login-btn:hover { background: #b71c1c; }
+  .adm-login-err {
+    font-size: 11.5px;
+    color: #d32f2f;
+    margin-top: 8px;
+    min-height: 16px;
+    text-align: center;
+  }
+
+  /* Admin Dashboard Workspace */
+  #adminDashboardView {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #f5f6f8;
+    z-index: 20001;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    color: #222222;
+  }
+  #adminDashboardView.open { display: block; }
+
+  .adm-dash-topbar {
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .adm-dash-topbar h1 { font-size: 17px; font-weight: 600; margin: 0; }
+  .adm-dash-actions { display: flex; gap: 10px; align-items: center; }
+  .adm-dash-btn {
+    background: #d32f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .adm-dash-btn.dark { background: #333333; }
+
+  .adm-dash-body {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 20px 40px;
+  }
+  .adm-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .adm-stat-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 18px;
+    border: 1px solid #e6e8ec;
+  }
+  .adm-stat-card span { font-size: 11.5px; color: #777777; }
+  .adm-stat-card strong { display: block; font-size: 24px; margin-top: 4px; color: #111111; }
+
+  .adm-panel-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e6e8ec;
+    margin-bottom: 20px;
+  }
+  .adm-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .adm-panel-head h3 { font-size: 15px; font-weight: 600; margin: 0; }
+  .adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .adm-table th, .adm-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .adm-table th { color: #666666; font-weight: 600; }
+  .adm-table img { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; }
+
+  @media (max-width: 768px) {
+    .adm-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .adm-table { display: block; overflow-x: auto; }
+  }
+</style>
+
+<!-- Admin 2-Step Sign-In Gate -->
+<div id="adminGateOverlay">
+  <div class="adm-login-card">
+    <button type="button" class="adm-login-close" onclick="closeAdminGate()">&times;</button>
+    <div class="adm-login-avatar">PK</div>
+    <h2>Prem Kumar</h2>
+    <div class="adm-login-sub">Admin Panel Security Verification</div>
+
+    <!-- Step 1: Email + Password -->
+    <div class="adm-step-box active" id="admStep1">
+      <label>Admin Email</label>
+      <input type="email" id="admLoginEmail" value="prem24k1i@gmail.com" placeholder="Enter admin email" />
+      <label>Password</label>
+      <input type="password" id="admLoginPass" placeholder="Enter password" />
+      <button type="button" class="adm-login-btn" onclick="verifyAdminStep1()">Continue to Email OTP</button>
+    </div>
+
+    <!-- Step 2: Email OTP -->
+    <div class="adm-step-box" id="admStep2">
+      <label>Enter Email OTP sent to prem24k1i@gmail.com</label>
+      <input type="text" id="admEmailOtpInput" maxlength="6" placeholder="6-digit Email OTP" />
+      <button type="button" class="adm-login-btn" onclick="verifyAdminEmailOtp()">Verify Email OTP</button>
+    </div>
+
+    <!-- Step 3: Mobile OTP -->
+    <div class="adm-step-box" id="admStep3">
+      <label>Enter Mobile OTP sent to +91 9173402675</label>
+      <input type="text" id="admMobileOtpInput" maxlength="6" placeholder="6-digit Mobile OTP" />
+      <button type="button" class="adm-login-btn" onclick="verifyAdminMobileOtp()">Verify &amp; Open Admin Panel</button>
+    </div>
+
+    <div class="adm-login-err" id="admLoginErr"></div>
+  </div>
+</div>
+
+<!-- Full Admin Dashboard -->
+<section id="adminDashboardView">
+  <div class="adm-dash-topbar">
+    <h1>Store Admin Panel — Prem Kumar</h1>
+    <div class="adm-dash-actions">
+      <button type="button" class="adm-dash-btn" onclick="if(typeof openAdminProductModal==='function') openAdminProductModal();">+ Add Product</button>
+      <button type="button" class="adm-dash-btn dark" onclick="exitAdminDashboard()">Back to Store</button>
+      <button type="button" class="adm-dash-btn dark" onclick="logoutAdminDashboard()">Logout</button>
+    </div>
+  </div>
+
+  <div class="adm-dash-body">
+    <div class="adm-stats-grid">
+      <div class="adm-stat-card"><span>Total Products</span><strong id="admStatProducts">0</strong></div>
+      <div class="adm-stat-card"><span>Cart Items (Session)</span><strong id="admStatCart">0</strong></div>
+      <div class="adm-stat-card"><span>Admin Status</span><strong style="color:#2e7d32;font-size:18px;">Verified</strong></div>
+      <div class="adm-stat-card"><span>Mobile 2FA</span><strong style="font-size:16px;">9173402675</strong></div>
+    </div>
+
+    <div class="adm-panel-card">
+      <div class="adm-panel-head">
+        <h3>Manage Products</h3>
+        <button type="button" class="adm-dash-btn" onclick="if(typeof openAdminProductModal==='function') openAdminProductModal();">+ Upload New Product</button>
+      </div>
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="admProductsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function initAdminSecurityAndPanel() {
+    // ================= CHANGE YOUR PASSWORD BELOW =================
+    const ADMIN_CONFIG = {
+      name: 'Prem Kumar',
+      email: 'prem24k1i@gmail.com',
+      phone: '9173402675',
+      password: 'APNA_PASSWORD_YAHAN_DALEN' // <-- Paste your password here
+    };
+    // ==============================================================
+
+    let generatedEmailOtp = '';
+    let generatedMobileOtp = '';
+
+    // 1. Block Ctrl+U, Ctrl+Shift+I, F12 & Right-Click
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey && e.key.toLowerCase() === 'u') ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) ||
+          e.key === 'F12') {
+        e.preventDefault();
+        if (typeof showToast === 'function') showToast('Protected page');
+        return false;
+      }
+      // Shortcut Alt+A to open Admin in a new tab
+      if (e.altKey && e.key.toLowerCase() === 'a') {
+        window.open(location.href.split('#')[0] + '#/admin', '_blank');
+      }
+    });
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+    });
+
+    function showStep(num) {
+      ['admStep1', 'admStep2', 'admStep3'].forEach((id, idx) => {
+        document.getElementById(id).classList.toggle('active', idx + 1 === num);
+      });
+      document.getElementById('admLoginErr').textContent = '';
+    }
+
+    function setErr(msg) {
+      document.getElementById('admLoginErr').textContent = msg;
+    }
+
+    window.openAdminGate = function () {
+      if (sessionStorage.getItem('pk_admin_auth') === 'true') {
+        openAdminDashboard();
+        return;
+      }
+      showStep(1);
+      document.getElementById('adminGateOverlay').classList.add('open');
+    };
+
+    window.closeAdminGate = function () {
+      document.getElementById('adminGateOverlay').classList.remove('open');
+      if ((location.hash || '').toLowerCase() === '#/admin') {
+        history.pushState({ page: 'home' }, '', '#home');
+      }
+    };
+
+    // Step 1: Verify Email + Password -> Generate Email OTP
+    window.verifyAdminStep1 = function () {
+      const email = document.getElementById('admLoginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('admLoginPass').value;
+
+      if (email !== ADMIN_CONFIG.email.toLowerCase()) {
+        setErr('Invalid admin email.');
+        return;
+      }
+      if (pass !== ADMIN_CONFIG.password) {
+        setErr('Incorrect password.');
+        return;
+      }
+
+      generatedEmailOtp = String(Math.floor(100000 + Math.random() * 900000));
+      showStep(2);
+      if (typeof showToast === 'function') showToast('Demo Email OTP: ' + generatedEmailOtp);
+      alert('Email OTP (Demo for local file): ' + generatedEmailOtp);
+    };
+
+    // Step 2: Verify Email OTP -> Generate Mobile OTP for 9173402675
+    window.verifyAdminEmailOtp = function () {
+      const val = document.getElementById('admEmailOtpInput').value.trim();
+      if (val !== generatedEmailOtp) {
+        setErr('Invalid Email OTP.');
+        return;
+      }
+      generatedMobileOtp = String(Math.floor(100000 + Math.random() * 900000));
+      showStep(3);
+      if (typeof showToast === 'function') showToast('Demo Mobile OTP: ' + generatedMobileOtp);
+      alert('Mobile OTP for ' + ADMIN_CONFIG.phone + ' (Demo): ' + generatedMobileOtp);
+    };
+
+    // Step 3: Verify Mobile OTP -> Unlock Admin Panel
+    window.verifyAdminMobileOtp = function () {
+      const val = document.getElementById('admMobileOtpInput').value.trim();
+      if (val !== generatedMobileOtp) {
+        setErr('Invalid Mobile OTP.');
+        return;
+      }
+      sessionStorage.setItem('pk_admin_auth', 'true');
+      window._isAdmin = true; // Enables admin delete permission on all reviews
+      document.getElementById('adminGateOverlay').classList.remove('open');
+      openAdminDashboard();
+    };
+
+    function renderAdminProductsTable() {
+      const products = window._collectionProducts || [];
+      document.getElementById('admStatProducts').textContent = products.length;
+      const cart = window._storeCart || [];
+      document.getElementById('admStatCart').textContent = cart.reduce((s, c) => s + (c.qty || 1), 0);
+
+      document.getElementById('admProductsTableBody').innerHTML = products.map((p, idx) => `
+        <tr>
+          <td><img src="${p.img}" alt="" /></td>
+          <td>${p.name}</td>
+          <td>${p.sku || ('SKU-' + p.id)}</td>
+          <td>&#8377;${Number(p.price || 0).toLocaleString('en-IN')}</td>
+          <td>${p.stock || 'In Stock'}</td>
+          <td>
+            <button type="button" class="adm-dash-btn dark" style="padding:4px 10px;font-size:11px;" onclick="deleteAdminProduct(${idx})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteAdminProduct = function (index) {
+      if (!Array.isArray(window._collectionProducts)) return;
+      window._collectionProducts.splice(index, 1);
+      renderAdminProductsTable();
+      if (typeof renderCollectionProducts === 'function') renderCollectionProducts(window._collectionProducts);
+      if (typeof showToast === 'function') showToast('Product deleted.');
+    };
+
+    window.openAdminDashboard = function () {
+      window._isAdmin = true;
+      renderAdminProductsTable();
+      document.getElementById('adminDashboardView').classList.add('open');
+    };
+
+    window.exitAdminDashboard = function () {
+      document.getElementById('adminDashboardView').classList.remove('open');
+      history.pushState({ page: 'home' }, '', '#home');
+      if (typeof closeCollectionPage === 'function') closeCollectionPage(true);
+    };
+
+    window.logoutAdminDashboard = function () {
+      sessionStorage.removeItem('pk_admin_auth');
+      window._isAdmin = false;
+      document.getElementById('adminDashboardView').classList.remove('open');
+      history.pushState({ page: 'home' }, '', '#home');
+      if (typeof closeCollectionPage === 'function') closeCollectionPage(true);
+      if (typeof showToast === 'function') showToast('Logged out from Admin Panel.');
+    };
+
+    // Detect #/admin in URL on load or hashchange
+    function checkAdminRoute() {
+      const h = (location.hash || '').toLowerCase();
+      if (h === '#/admin' || h === '#admin') {
+        window.openAdminGate();
+      }
+    }
+    window.addEventListener('hashchange', checkAdminRoute);
+    window.addEventListener('load', checkAdminRoute);
+    checkAdminRoute();
+  })();
+</script>
+</body>
+</html>
